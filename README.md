@@ -1,3 +1,5 @@
+![Chefkit Online cover](screenshots/cover.avif)
+
 <h1 style="font-family: Arial, sans-serif; font-size: 36px; color: #F2A84A; border-bottom: 3px solid #F2A84A; padding-bottom: 8px;">
   Chefkit Online - Web Platform for Chefkit
 </h1>
