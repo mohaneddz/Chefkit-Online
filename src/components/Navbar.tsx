@@ -56,8 +56,11 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    {/* CTA Button */}
-                    <div className="hidden md:block">
+                    {/* CTA Buttons */}
+                    <div className="hidden md:flex items-center gap-3">
+                        <Link href="/app" className="px-5 py-2.5 rounded-full border-2 border-[#fe4c5a]/30 text-[#fe4c5a] font-semibold hover:bg-[#fe4c5a]/10 transition-all duration-300">
+                            Try Live ✨
+                        </Link>
                         <Link href="/waitlist" className="relative px-6 py-2.5 rounded-full bg-gradient-to-r from-[#fe4c5a] to-[#ff914c] text-white font-semibold overflow-hidden group hover:animate-pulse-glow transition-all duration-300 shadow-lg hover:shadow-[0_0_30px_rgba(254,76,90,0.5)]">
                             <span className="relative z-10">Download App</span>
                         </Link>
@@ -101,7 +104,10 @@ export default function Navbar() {
                                 {link.label}
                             </Link>
                         ))}
-                        <Link href="/waitlist" className="w-full mt-4 px-6 py-3 rounded-full bg-gradient-to-r from-[#fe4c5a] to-[#ff914c] text-white font-semibold shadow-lg text-center block">
+                        <Link href="/app" onClick={() => setMobileMenuOpen(false)} className="w-full mt-2 px-6 py-3 rounded-full border-2 border-[#fe4c5a] text-[#fe4c5a] font-semibold text-center block">
+                            Try Live ✨
+                        </Link>
+                        <Link href="/waitlist" className="w-full mt-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#fe4c5a] to-[#ff914c] text-white font-semibold shadow-lg text-center block">
                             Download App
                         </Link>
                     </div>

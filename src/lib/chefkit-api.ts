@@ -1,0 +1,241 @@
+export interface ChefKitUser {
+  id: string;
+  fullName: string;
+  email: string;
+  phoneNumber?: string;
+  bio?: string;
+}
+
+export interface AuthSession {
+  accessToken: string;
+  refreshToken?: string;
+  user: ChefKitUser;
+}
+
+export interface Recipe {
+  id: string;
+  name: string;
+  description: string;
+  imageUrl: string;
+  ownerId: string;
+  servingsCount: number;
+  prepTime: number;
+  cookTime: number;
+  calories: number;
+  ingredients: string[];
+  instructions: string[];
+  tags: string[];
+  isFavorite: boolean;
+  titleAr?: string;
+  titleFr?: string;
+  tagsAr?: string[];
+  tagsFr?: string[];
+  instructionsAr?: string[];
+  instructionsFr?: string[];
+}
+
+export type LangCode = "en" | "fr" | "ar";
+
+const API_BASE = "/api/chefkit";
+
+function toStringArray(val: unknown): string[] {
+  if (Array.isArray(val)) {
+    return val.filter((v) => v != null).map((v) => String(v));
+  }
+  if (typeof val === "string" && val.trim()) {
+    try {
+      const parsed = JSON.parse(val);
+      if (Array.isArray(parsed)) return parsed.map(String);
+    } catch {
+      return val
+        .split(/\r?\n|,(?=\s*[A-Za-z0-9])/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+  }
+  return [];
+}
+
+function toInt(val: unknown, fallback = 0): number {
+  if (typeof val === "number" && !Number.isNaN(val)) return Math.round(val);
+  if (typeof val === "string") {
+    const n = parseInt(val, 10);
+    if (!Number.isNaN(n)) return n;
+  }
+  return fallback;
+}
+
+export function normalizeRecipe(raw: Record<string, unknown>): Recipe {
+  return {
+    id: String(raw.recipe_id ?? raw.id ?? crypto.randomUUID()),
+    name: String(raw.recipe_name ?? raw.name ?? raw.title ?? "Untitled Recipe"),
+    description: String(raw.recipe_description ?? raw.description ?? ""),
+    imageUrl: String(raw.recipe_image_url ?? raw.image_url ?? raw.imageUrl ?? ""),
+    ownerId: String(raw.recipe_owner ?? raw.owner_id ?? ""),
+    servingsCount: toInt(raw.recipe_servings_count ?? raw.servings, 2),
+    prepTime: toInt(raw.recipe_prep_time ?? raw.prep_time, 10),
+    cookTime: toInt(raw.recipe_cook_time ?? raw.cook_time, 20),
+    calories: toInt(raw.recipe_calories ?? raw.calories, 0),
+    ingredients: toStringArray(raw.recipe_ingredients ?? raw.ingredients),
+    instructions: toStringArray(raw.recipe_instructions ?? raw.instructions),
+    tags: toStringArray(raw.recipe_tags ?? raw.tags),
+    isFavorite: Boolean(raw.is_favorite ?? raw.isFavorite ?? false),
+    titleAr: raw.title_ar ? String(raw.title_ar) : undefined,
+    titleFr: raw.title_fr ? String(raw.title_fr) : undefined,
+    tagsAr: raw.tags_ar ? toStringArray(raw.tags_ar) : undefined,
+    tagsFr: raw.tags_fr ? toStringArray(raw.tags_fr) : undefined,
+    instructionsAr: raw.steps_ar ? toStringArray(raw.steps_ar) : undefined,
+    instructionsFr: raw.steps_fr ? toStringArray(raw.steps_fr) : undefined,
+  };
+}
+
+function authHeaders(token?: string | null): Record<string, string> {
+  const h: Record<string, string> = { "Content-Type": "application/json" };
+  if (token) h["Authorization"] = `Bearer ${token}`;
+  return h;
+}
+
+export async function loginChefKit(
+  email: string,
+  password: string
+): Promise<AuthSession> {
+  const res = await fetch(`${API_BASE}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(
+      data.error || data.message || `Login failed (${res.status})`
+    );
+  }
+
+  const u = (data.user || {}) as Record<string, unknown>;
+  return {
+    accessToken: String(data.access_token || ""),
+    refreshToken: data.refresh_token ? String(data.refresh_token) : undefined,
+    user: {
+      id: String(u.id || ""),
+      fullName: String(
+        u.full_name || u.user_full_name || u.name || email.split("@")[0]
+      ),
+      email: String(u.email || email),
+      phoneNumber: u.phone_number ? String(u.phone_number) : undefined,
+      bio: u.bio ? String(u.bio) : undefined,
+    },
+  };
+}
+
+export async function signupChefKit(
+  fullName: string,
+  email: string,
+  password: string
+): Promise<{ message: string; needsOtp?: boolean }> {
+  const res = await fetch(`${API_BASE}/auth/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ full_name: fullName, email, password }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(
+      data.error || data.message || `Signup failed (${res.status})`
+    );
+  }
+  return {
+    message:
+      data.message ||
+      "Account created! Check your email for the verification code, then sign in.",
+    needsOtp: true,
+  };
+}
+
+export async function fetchTrendingRecipes(
+  token?: string | null
+): Promise<Recipe[]> {
+  const res = await fetch(`${API_BASE}/api/recipes/trending`, {
+    headers: authHeaders(token),
+  });
+  if (!res.ok) throw new Error(`Failed to load trending (${res.status})`);
+  const data = await res.json();
+  return Array.isArray(data) ? data.map(normalizeRecipe) : [];
+}
+
+export async function fetchSeasonalRecipes(
+  token?: string | null
+): Promise<Recipe[]> {
+  const res = await fetch(`${API_BASE}/api/recipes/seasonal`, {
+    headers: authHeaders(token),
+  });
+  if (!res.ok) throw new Error(`Failed to load seasonal (${res.status})`);
+  const data = await res.json();
+  return Array.isArray(data) ? data.map(normalizeRecipe) : [];
+}
+
+export async function searchRecipesByIngredients(
+  ingredients: string[],
+  token?: string | null
+): Promise<Recipe[]> {
+  const res = await fetch(`${API_BASE}/api/recipes/result`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: JSON.stringify({ ingredients }),
+  });
+  if (!res.ok) throw new Error(`Search failed (${res.status})`);
+  const data = await res.json();
+  return Array.isArray(data) ? data.map(normalizeRecipe) : [];
+}
+
+export async function generateAiRecipes(params: {
+  ingredients: string[];
+  maxTime: string;
+  lang: LangCode;
+  token?: string | null;
+}): Promise<Recipe[]> {
+  const res = await fetch(`${API_BASE}/api/cook`, {
+    method: "POST",
+    headers: authHeaders(params.token),
+    body: JSON.stringify({
+      time: params.maxTime,
+      lang: params.lang,
+      ingredients: params.ingredients,
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || `AI Cook failed (${res.status})`);
+  }
+  const data = await res.json();
+  const list = Array.isArray(data)
+    ? data
+    : Array.isArray(data.recipes)
+      ? data.recipes
+      : [];
+  return list.map(normalizeRecipe);
+}
+
+export async function fetchFavorites(token: string): Promise<Recipe[]> {
+  const res = await fetch(`${API_BASE}/api/favorites`, {
+    headers: authHeaders(token),
+  });
+  if (!res.ok) throw new Error(`Failed to load favorites (${res.status})`);
+  const data = await res.json();
+  return Array.isArray(data)
+    ? data.map((r) => ({ ...normalizeRecipe(r), isFavorite: true }))
+    : [];
+}
+
+export async function toggleFavoriteRecipe(
+  recipeId: string,
+  token: string
+): Promise<boolean> {
+  const res = await fetch(`${API_BASE}/api/favorites/${recipeId}/toggle`, {
+    method: "POST",
+    headers: authHeaders(token),
+  });
+  if (!res.ok) throw new Error(`Toggle favorite failed (${res.status})`);
+  const data = await res.json().catch(() => ({}));
+  return typeof data.is_favorite === "boolean" ? data.is_favorite : true;
+}

@@ -74,21 +74,17 @@ export default function Hero() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 animate-slide-up delay-300">
-            <Link href="/waitlist" className="group relative w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#fe4c5a] to-[#ff914c] text-white font-semibold text-lg overflow-hidden shadow-xl hover:shadow-[0_0_40px_rgba(254,76,90,0.5)] transition-all duration-500 text-center">
+            <Link href="/app" className="group relative w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#fe4c5a] to-[#ff914c] text-white font-semibold text-lg overflow-hidden shadow-xl hover:shadow-[0_0_40px_rgba(254,76,90,0.5)] transition-all duration-500 text-center">
               <span className="relative z-10 flex items-center justify-center gap-2">
-                Get Started Free
+                Try Live Web App ✨
                 <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                 </svg>
               </span>
             </Link>
 
-            <Link href="/#features" className="group w-full sm:w-auto px-8 py-4 rounded-full border-2 border-[#171717]/20 text-[#171717] font-semibold text-lg hover:border-[#fe4c5a] hover:text-[#fe4c5a] transition-all duration-300 flex items-center justify-center gap-2">
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Learn More
+            <Link href="/waitlist" className="group w-full sm:w-auto px-8 py-4 rounded-full border-2 border-[#171717]/20 text-[#171717] font-semibold text-lg hover:border-[#fe4c5a] hover:text-[#fe4c5a] transition-all duration-300 flex items-center justify-center gap-2">
+              Download Mobile App
             </Link>
           </div>
 
