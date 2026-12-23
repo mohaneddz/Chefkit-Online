@@ -30,6 +30,25 @@ const TIME_OPTIONS = [
   { label: "Any time", value: "120:00" },
 ];
 
+const PANTRY_PRESETS = [
+  {
+    label: "🍳 Quick Breakfast",
+    items: ["Eggs", "Milk", "Butter", "Salt", "Black Pepper", "Bread"],
+  },
+  {
+    label: "🍗 Savory Dinner",
+    items: ["Chicken Breast", "Garlic", "Onion", "Olive Oil", "Tomato", "Salt"],
+  },
+  {
+    label: "🍪 Sweet Baking",
+    items: ["Eggs", "All-Purpose Flour", "Sugar", "Baking Powder", "Milk", "Butter"],
+  },
+  {
+    label: "🐟 Seafood Night",
+    items: ["Salmon Fillet", "Lemon", "Olive Oil", "Garlic", "Salt", "Black Pepper"],
+  },
+];
+
 type Tab = "pantry" | "discover" | "favorites";
 
 export default function ChefKitWebApp() {
@@ -450,6 +469,22 @@ export default function ChefKitWebApp() {
               </div>
 
               {/* Selected Pantry Chips */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-[#171717]/50">
+                  Quick Presets:
+                </span>
+                {PANTRY_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setPantry(preset.items)}
+                    className="px-3 py-1 rounded-full bg-[#171717]/5 hover:bg-[#fe4c5a]/10 hover:text-[#fe4c5a] text-xs font-semibold text-[#171717]/75 transition"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
               <div className="flex flex-wrap gap-2 min-h-[40px] p-3 rounded-2xl bg-[#fefdf9] border border-dashed border-[#171717]/15">
                 {pantry.length === 0 ? (
                   <span className="text-sm text-[#171717]/40 self-center">
@@ -849,12 +884,17 @@ function RecipeCard({
             🍽️
           </div>
         )}
+        {recipe.matchScore !== undefined && recipe.matchScore > 0 && (
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[#fe4c5a] text-xs font-bold shadow">
+            🎯 {recipe.matchScore}% match
+          </span>
+        )}
         <button
           onClick={(e) => {
             e.stopPropagation();
             onToggleFavorite();
           }}
-          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-base transition"
+          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white shadow flex items-center justify-center text-base transition hover:scale-110"
           aria-label="Toggle favorite"
         >
           {recipe.isFavorite ? "❤️" : "🤍"}

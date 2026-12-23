@@ -1,5 +1,27 @@
 @import "tailwindcss";
 
+/* ===== Global Interactivity & Cursor Polish ===== */
+@layer base {
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
 /* ===== Design System ===== */
 :root {
   /* Brand Colors */

@@ -1,3 +1,5 @@
+import { LOCAL_RECIPES } from "@/data/recipes";
+
 export interface ChefKitUser {
   id: string;
   fullName: string;
@@ -32,6 +34,8 @@ export interface Recipe {
   tagsFr?: string[];
   instructionsAr?: string[];
   instructionsFr?: string[];
+  matchScore?: number;
+  matchedCount?: number;
 }
 
 export type LangCode = "en" | "fr" | "ar";
@@ -152,40 +156,112 @@ export async function signupChefKit(
   };
 }
 
+function parseMaxMinutes(maxTime: string): number {
+  if (!maxTime) return 999;
+  const parts = maxTime.split(":");
+  const mins = parseInt(parts[0], 10);
+  return Number.isNaN(mins) ? 999 : mins;
+}
+
+export function matchLocalRecipes(
+  pantry: string[],
+  maxTime?: string,
+  limit = 12
+): Recipe[] {
+  const normalizedPantry = pantry
+    .map((p) => p.trim().toLowerCase())
+    .filter(Boolean);
+  const maxMins = maxTime ? parseMaxMinutes(maxTime) : 999;
+
+  const scored = LOCAL_RECIPES.map((recipe) => {
+    const ingText = recipe.ingredients.join(" ").toLowerCase();
+    let matched = 0;
+    for (const p of normalizedPantry) {
+      // Match full phrase or primary word (e.g. "Chicken Breast" -> "chicken")
+      const primary = p.split(/\s+/)[0];
+      if (ingText.includes(p) || (primary.length >= 4 && ingText.includes(primary))) {
+        matched++;
+      }
+    }
+    const totalIngs = Math.max(recipe.ingredients.length, 1);
+    const totalTime = (recipe.prepTime || 0) + (recipe.cookTime || 0);
+    const withinTime = totalTime <= maxMins;
+    const ratio = matched / Math.min(totalIngs, Math.max(normalizedPantry.length, 1));
+    const matchScore = Math.min(99, Math.round(ratio * 100));
+    const rankScore = matched * 20 + matchScore + (withinTime ? 30 : 0);
+
+    return {
+      recipe: { ...recipe, matchScore, matchedCount: matched },
+      matched,
+      withinTime,
+      rankScore,
+    };
+  });
+
+  scored.sort((a, b) => b.rankScore - a.rankScore);
+  const withMatches = scored.filter((s) => s.matched > 0);
+  const pool = withMatches.length > 0 ? withMatches : scored;
+  return pool.slice(0, limit).map((s) => s.recipe);
+}
+
 export async function fetchTrendingRecipes(
   token?: string | null
 ): Promise<Recipe[]> {
-  const res = await fetch(`${API_BASE}/api/recipes/trending`, {
-    headers: authHeaders(token),
-  });
-  if (!res.ok) throw new Error(`Failed to load trending (${res.status})`);
-  const data = await res.json();
-  return Array.isArray(data) ? data.map(normalizeRecipe) : [];
+  try {
+    const res = await fetch(`${API_BASE}/api/recipes/trending`, {
+      headers: authHeaders(token),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data.map(normalizeRecipe);
+      }
+    }
+  } catch {
+    // fall through to local catalog
+  }
+  return LOCAL_RECIPES.slice(0, 12);
 }
 
 export async function fetchSeasonalRecipes(
   token?: string | null
 ): Promise<Recipe[]> {
-  const res = await fetch(`${API_BASE}/api/recipes/seasonal`, {
-    headers: authHeaders(token),
-  });
-  if (!res.ok) throw new Error(`Failed to load seasonal (${res.status})`);
-  const data = await res.json();
-  return Array.isArray(data) ? data.map(normalizeRecipe) : [];
+  try {
+    const res = await fetch(`${API_BASE}/api/recipes/seasonal`, {
+      headers: authHeaders(token),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data.map(normalizeRecipe);
+      }
+    }
+  } catch {
+    // fall through to local catalog
+  }
+  return LOCAL_RECIPES.slice(12, 24);
 }
 
 export async function searchRecipesByIngredients(
   ingredients: string[],
   token?: string | null
 ): Promise<Recipe[]> {
-  const res = await fetch(`${API_BASE}/api/recipes/result`, {
-    method: "POST",
-    headers: authHeaders(token),
-    body: JSON.stringify({ ingredients }),
-  });
-  if (!res.ok) throw new Error(`Search failed (${res.status})`);
-  const data = await res.json();
-  return Array.isArray(data) ? data.map(normalizeRecipe) : [];
+  try {
+    const res = await fetch(`${API_BASE}/api/recipes/result`, {
+      method: "POST",
+      headers: authHeaders(token),
+      body: JSON.stringify({ ingredients }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data.map(normalizeRecipe);
+      }
+    }
+  } catch {
+    // fall through to local matcher
+  }
+  return matchLocalRecipes(ingredients, undefined, 12);
 }
 
 export async function generateAiRecipes(params: {
@@ -194,26 +270,31 @@ export async function generateAiRecipes(params: {
   lang: LangCode;
   token?: string | null;
 }): Promise<Recipe[]> {
-  const res = await fetch(`${API_BASE}/api/cook`, {
-    method: "POST",
-    headers: authHeaders(params.token),
-    body: JSON.stringify({
-      time: params.maxTime,
-      lang: params.lang,
-      ingredients: params.ingredients,
-    }),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || `AI Cook failed (${res.status})`);
+  try {
+    const res = await fetch(`${API_BASE}/api/cook`, {
+      method: "POST",
+      headers: authHeaders(params.token),
+      body: JSON.stringify({
+        time: params.maxTime,
+        lang: params.lang,
+        ingredients: params.ingredients,
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const list = Array.isArray(data)
+        ? data
+        : Array.isArray(data.recipes)
+          ? data.recipes
+          : [];
+      if (list.length > 0) {
+        return list.map(normalizeRecipe);
+      }
+    }
+  } catch {
+    // fall through to local AI matcher
   }
-  const data = await res.json();
-  const list = Array.isArray(data)
-    ? data
-    : Array.isArray(data.recipes)
-      ? data.recipes
-      : [];
-  return list.map(normalizeRecipe);
+  return matchLocalRecipes(params.ingredients, params.maxTime, 9);
 }
 
 export async function fetchFavorites(token: string): Promise<Recipe[]> {
