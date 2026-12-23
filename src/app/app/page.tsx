@@ -77,6 +77,15 @@ export default function ChefKitWebApp() {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiMode, setAiMode] = useState<"ai" | "match" | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [queryStats, setQueryStats] = useState<{ count: number; ms: number } | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => {
+      setToast((prev) => (prev === msg ? null : prev));
+    }, 2200);
+  };
 
   // Discover
   const [trending, setTrending] = useState<Recipe[]>([]);
@@ -223,6 +232,7 @@ export default function ChefKitWebApp() {
     setAiLoading(true);
     setAiError(null);
     setAiMode("ai");
+    const t0 = performance.now();
     try {
       const recipes = await generateAiRecipes({
         ingredients: pantry,
@@ -231,6 +241,7 @@ export default function ChefKitWebApp() {
         token: session?.accessToken,
       });
       setAiResults(recipes);
+      setQueryStats({ count: recipes.length, ms: Math.max(1, Math.round(performance.now() - t0)) });
       if (recipes.length === 0) {
         setAiError("No recipes returned — try adding a few more ingredients!");
       }
@@ -253,12 +264,14 @@ export default function ChefKitWebApp() {
     setAiLoading(true);
     setAiError(null);
     setAiMode("match");
+    const t0 = performance.now();
     try {
       const recipes = await searchRecipesByIngredients(
         pantry,
         session?.accessToken
       );
       setAiResults(recipes);
+      setQueryStats({ count: recipes.length, ms: Math.max(1, Math.round(performance.now() - t0)) });
       if (recipes.length === 0) {
         setAiError("No exact matches found — try 'Cook with AI' instead!");
       }
@@ -285,12 +298,14 @@ export default function ChefKitWebApp() {
     }
 
     if (nextFav) {
+      showToast(`❤️ Saved "${recipe.name}"`);
       setFavorites((prev) =>
         prev.some((r) => r.id === recipe.id)
           ? prev
           : [{ ...recipe, isFavorite: true }, ...prev]
       );
     } else {
+      showToast(`Removed "${recipe.name}"`);
       setFavorites((prev) => prev.filter((r) => r.id !== recipe.id));
     }
 
@@ -478,7 +493,10 @@ export default function ChefKitWebApp() {
                   <button
                     key={preset.label}
                     type="button"
-                    onClick={() => setPantry(preset.items)}
+                    onClick={() => {
+                      setPantry(preset.items);
+                      showToast(`Loaded ${preset.label} (${preset.items.length} items)`);
+                    }}
                     className="px-3 py-1 rounded-full bg-[#171717]/5 hover:bg-[#fe4c5a]/10 hover:text-[#fe4c5a] text-xs font-semibold text-[#171717]/75 transition"
                   >
                     {preset.label}
@@ -584,16 +602,22 @@ export default function ChefKitWebApp() {
             {/* AI / Match Results */}
             {(aiLoading || aiResults.length > 0) && (
               <section className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h2 className="text-xl font-bold">
                     {aiMode === "ai"
                       ? "✨ AI Chef Recommendations"
                       : "🔍 Matching Recipes"}
                   </h2>
-                  {aiResults.length > 0 && (
-                    <span className="text-xs font-semibold text-[#171717]/50">
-                      {aiResults.length} recipes
+                  {aiLoading ? (
+                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fe4c5a]/10 text-[#fe4c5a] text-xs font-semibold animate-pulse">
+                      ⚡ Scanning 100 recipes · {pantry.length} pantry items…
                     </span>
+                  ) : (
+                    queryStats && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                        ✓ {queryStats.count} recipes · {queryStats.ms}ms
+                      </span>
+                    )
                   )}
                 </div>
 
@@ -602,8 +626,15 @@ export default function ChefKitWebApp() {
                     {[1, 2, 3].map((n) => (
                       <div
                         key={n}
-                        className="h-72 rounded-3xl bg-[#171717]/5 animate-pulse"
-                      />
+                        className="rounded-3xl bg-white border border-[#171717]/10 overflow-hidden"
+                      >
+                        <div className="h-44 bg-[#171717]/8 animate-pulse" />
+                        <div className="p-5 space-y-3">
+                          <div className="h-5 w-3/4 rounded-lg bg-[#171717]/10 animate-pulse" />
+                          <div className="h-3 w-full rounded bg-[#171717]/8 animate-pulse" />
+                          <div className="h-3 w-2/3 rounded bg-[#171717]/8 animate-pulse" />
+                        </div>
+                      </div>
                     ))}
                   </div>
                 ) : (
@@ -867,6 +898,12 @@ export default function ChefKitWebApp() {
         onClose={() => setActiveRecipe(null)}
         onToggleFavorite={handleToggleFavorite}
       />
+
+      {toast && (
+        <div className="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-[#171717] text-white text-xs sm:text-sm font-semibold shadow-xl animate-fade-in">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

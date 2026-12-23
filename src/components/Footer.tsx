@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 const footerLinks = {
     product: [
+        { label: "Try Live Web App ✨", href: "/app" },
         { label: "Features", href: "/#features" },
         { label: "Recipes", href: "/recipes" },
         { label: "Pricing", href: "/#pricing" },
@@ -17,6 +19,15 @@ const footerLinks = {
 };
 
 export default function Footer() {
+    const [email, setEmail] = useState("");
+    const [subscribed, setSubscribed] = useState(false);
+
+    const handleSubscribe = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!email.trim()) return;
+        setSubscribed(true);
+        setEmail("");
+    };
     return (
         <footer className="relative bg-[#fefdf9] pt-20 pb-8 overflow-hidden z-0">
             {/* Top border accent */}
@@ -79,16 +90,25 @@ export default function Footer() {
                         <h4 className="font-semibold text-[#171717] mb-1">Stay up to date</h4>
                         <p className="text-sm text-[#171717]/60">Get the latest recipes and tips delivered to your inbox.</p>
                     </div>
-                    <div className="flex w-full sm:w-auto">
-                        <input
-                            type="email"
-                            placeholder="Enter your email"
-                            className="flex-1 sm:w-64 px-4 py-3 rounded-l-full border border-r-0 border-[#171717]/20 bg-white focus:outline-none focus:border-[#fe4c5a] transition-colors"
-                        />
-                        <button className="px-6 py-3 rounded-r-full bg-gradient-to-r from-[#fe4c5a] to-[#ff914c] text-white font-semibold hover:shadow-lg transition-shadow">
-                            Subscribe
-                        </button>
-                    </div>
+                    {subscribed ? (
+                        <div className="px-5 py-3 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold">
+                            ✓ Subscribed! Welcome to the ChefKit kitchen 🎉
+                        </div>
+                    ) : (
+                        <form onSubmit={handleSubscribe} className="flex w-full sm:w-auto">
+                            <input
+                                type="email"
+                                required
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="Enter your email"
+                                className="flex-1 sm:w-64 px-4 py-3 rounded-l-full border border-r-0 border-[#171717]/20 bg-white focus:outline-none focus:border-[#fe4c5a] transition-colors"
+                            />
+                            <button type="submit" className="px-6 py-3 rounded-r-full bg-gradient-to-r from-[#fe4c5a] to-[#ff914c] text-white font-semibold hover:shadow-lg transition-shadow">
+                                Subscribe
+                            </button>
+                        </form>
+                    )}
                 </div>
 
                 {/* Bottom bar */}

@@ -59,8 +59,17 @@ export default function CTA() {
           and a community of passionate home chefs.
         </p>
 
-        {/* App Store Buttons */}
+        {/* App Store & Live Web App Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          {/* Try Live Web App */}
+          <Link href="/app" className="group flex items-center justify-center gap-3 px-7 py-4 bg-[#171717] rounded-2xl text-white hover:bg-[#171717]/90 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1 w-full sm:w-auto">
+            <span className="text-2xl">✨</span>
+            <div className="text-left">
+              <div className="text-xs text-white/70">No install needed</div>
+              <div className="text-lg font-semibold">Try Live Web App</div>
+            </div>
+          </Link>
+
           {/* App Store */}
           <Link href="/waitlist" className="group flex items-center gap-3 px-6 py-4 bg-white rounded-2xl text-[#171717] hover:bg-white/90 transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1 w-full sm:w-auto">
             <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
