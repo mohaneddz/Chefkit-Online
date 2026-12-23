@@ -6,6 +6,7 @@ export interface IngredientItem {
   type_en: string;
   type_fr: string;
   type_ar: string;
+  image: string;
 }
 
 export const INGREDIENTS_CATALOG: IngredientItem[] = [
@@ -16,7 +17,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ØµØ¯Ø± Ø¯Ø¬Ø§Ø¬",
         "type_en":  "Protein",
         "type_fr":  "ProtÃ©ine",
-        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†"
+        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†",
+        "image":  "/ingredients-app/chicken_breast.webp"
     },
     {
         "key":  "Ground Beef",
@@ -25,7 +27,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù„Ø­Ù… Ø¨Ù‚Ø±ÙŠ Ù…ÙØ±ÙˆÙ…",
         "type_en":  "Protein",
         "type_fr":  "ProtÃ©ine",
-        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†"
+        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†",
+        "image":  "/ingredients-app/ground_beef.webp"
     },
     {
         "key":  "Salmon Fillet",
@@ -34,7 +37,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø´Ø±Ø§Ø¦Ø­ Ø³Ù„Ù…ÙˆÙ†",
         "type_en":  "Protein",
         "type_fr":  "ProtÃ©ine",
-        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†"
+        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†",
+        "image":  "/ingredients-app/salmon.webp"
     },
     {
         "key":  "Eggs",
@@ -43,7 +47,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨ÙŠØ¶",
         "type_en":  "Protein",
         "type_fr":  "ProtÃ©ine",
-        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†"
+        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†",
+        "image":  "/ingredients-app/eggs.webp"
     },
     {
         "key":  "Tofu",
@@ -52,7 +57,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ØªÙˆÙÙˆ",
         "type_en":  "Protein",
         "type_fr":  "ProtÃ©ine",
-        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†"
+        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†",
+        "image":  "/ingredients-app/tofu.webp"
     },
     {
         "key":  "Escalope",
@@ -61,7 +67,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¥Ø³ÙƒØ§Ù„ÙˆØ¨",
         "type_en":  "Protein",
         "type_fr":  "ProtÃ©ine",
-        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†"
+        "type_ar":  "Ø¨Ø±ÙˆØªÙŠÙ†",
+        "image":  "/ingredients-app/escalope.webp"
     },
     {
         "key":  "Tomato",
@@ -70,7 +77,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø·Ù…Ø§Ø·Ù…",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/tomato.webp"
     },
     {
         "key":  "Potato",
@@ -79,7 +87,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨Ø·Ø§Ø·Ø§",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/potato.webp"
     },
     {
         "key":  "Onion",
@@ -88,7 +97,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨ØµÙ„",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/onion.webp"
     },
     {
         "key":  "Garlic",
@@ -97,7 +107,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø«ÙˆÙ…",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/garlic.webp"
     },
     {
         "key":  "Carrot",
@@ -106,7 +117,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬Ø²Ø±",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/carrot.webp"
     },
     {
         "key":  "Broccoli",
@@ -115,7 +127,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨Ø±ÙˆÙƒÙ„ÙŠ",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/broccoli.webp"
     },
     {
         "key":  "Spinach",
@@ -124,7 +137,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø³Ø¨Ø§Ù†Ø®",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/spinach.webp"
     },
     {
         "key":  "Bell Pepper",
@@ -133,7 +147,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙÙ„ÙÙ„ Ø­Ù„Ùˆ",
         "type_en":  "Vegetables",
         "type_fr":  "LÃ©gumes",
-        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª"
+        "type_ar":  "Ø®Ø¶Ø±ÙˆØ§Øª",
+        "image":  "/ingredients-app/bell_pepper.webp"
     },
     {
         "key":  "Lemon",
@@ -142,7 +157,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù„ÙŠÙ…ÙˆÙ†",
         "type_en":  "Fruits",
         "type_fr":  "Fruits",
-        "type_ar":  "ÙÙˆØ§ÙƒÙ‡"
+        "type_ar":  "ÙÙˆØ§ÙƒÙ‡",
+        "image":  "/ingredients-app/lemon.webp"
     },
     {
         "key":  "Avocado",
@@ -151,7 +167,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø£ÙÙˆÙƒØ§Ø¯Ùˆ",
         "type_en":  "Fruits",
         "type_fr":  "Fruits",
-        "type_ar":  "ÙÙˆØ§ÙƒÙ‡"
+        "type_ar":  "ÙÙˆØ§ÙƒÙ‡",
+        "image":  "/ingredients-app/avocado.webp"
     },
     {
         "key":  "Salt",
@@ -160,7 +177,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ù„Ø­",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/salt.webp"
     },
     {
         "key":  "Black Pepper",
@@ -169,7 +187,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙÙ„ÙÙ„ Ø£Ø³ÙˆØ¯",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/black_pepper.webp"
     },
     {
         "key":  "Paprika",
@@ -178,7 +197,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨Ø§Ø¨Ø±ÙŠÙƒØ§",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/paprika.webp"
     },
     {
         "key":  "Cumin",
@@ -187,7 +207,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙƒÙ…ÙˆÙ†",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/cumin.webp"
     },
     {
         "key":  "Oregano",
@@ -196,7 +217,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø£ÙˆØ±ÙŠØºØ§Ù†Ùˆ",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/oregano.webp"
     },
     {
         "key":  "Basil",
@@ -205,7 +227,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø±ÙŠØ­Ø§Ù†",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/basil.webp"
     },
     {
         "key":  "Milk",
@@ -214,7 +237,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø­Ù„ÙŠØ¨",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/milk.webp"
     },
     {
         "key":  "Butter",
@@ -223,7 +247,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²Ø¨Ø¯Ø©",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/butter.webp"
     },
     {
         "key":  "Cheddar Cheese",
@@ -232,7 +257,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬Ø¨Ù† Ø´ÙŠØ¯Ø±",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/cheddar.webp"
     },
     {
         "key":  "Olive Oil",
@@ -241,7 +267,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²ÙŠØª Ø²ÙŠØªÙˆÙ†",
         "type_en":  "Fats",
         "type_fr":  "Graisses",
-        "type_ar":  "Ø¯Ù‡ÙˆÙ†"
+        "type_ar":  "Ø¯Ù‡ÙˆÙ†",
+        "image":  "/ingredients-app/olive_oil.webp"
     },
     {
         "key":  "Rice",
@@ -250,7 +277,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø£Ø±Ø²",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/rice.webp"
     },
     {
         "key":  "Pasta",
@@ -259,7 +287,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø¹ÙƒØ±ÙˆÙ†Ø©",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/pasta.webp"
     },
     {
         "key":  "Bread",
@@ -268,7 +297,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø®Ø¨Ø²",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/bread.webp"
     },
     {
         "key":  "Sugar",
@@ -277,7 +307,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø³ÙƒØ±",
         "type_en":  "Sugars",
         "type_fr":  "Sucres",
-        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª"
+        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª",
+        "image":  "/ingredients-app/sugar.webp"
     },
     {
         "key":  "Brown Sugar",
@@ -286,7 +317,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø³ÙƒØ± Ø¨Ù†ÙŠ",
         "type_en":  "Sugars",
         "type_fr":  "Sucres",
-        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª"
+        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª",
+        "image":  "/ingredients-app/brown_sugar.webp"
     },
     {
         "key":  "Powdered Sugar",
@@ -295,7 +327,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø³ÙƒØ± Ø¨ÙˆØ¯Ø±Ø©",
         "type_en":  "Sugars",
         "type_fr":  "Sucres",
-        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª"
+        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª",
+        "image":  "/ingredients-app/powdered_sugar.webp"
     },
     {
         "key":  "Honey",
@@ -304,7 +337,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¹Ø³Ù„",
         "type_en":  "Sugars",
         "type_fr":  "Sucres",
-        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª"
+        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª",
+        "image":  "/ingredients-app/honey.webp"
     },
     {
         "key":  "Maple Syrup",
@@ -313,7 +347,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø´Ø±Ø§Ø¨ Ø§Ù„Ù‚ÙŠÙ‚Ø¨",
         "type_en":  "Sugars",
         "type_fr":  "Sucres",
-        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª"
+        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª",
+        "image":  "/ingredients-app/maple_syrup.webp"
     },
     {
         "key":  "Molasses",
@@ -322,7 +357,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¯Ø¨Ø³ Ø§Ù„Ø³ÙƒØ±",
         "type_en":  "Sugars",
         "type_fr":  "Sucres",
-        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª"
+        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª",
+        "image":  "/ingredients-app/molasses.webp"
     },
     {
         "key":  "Corn Syrup",
@@ -331,7 +367,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø´Ø±Ø§Ø¨ Ø§Ù„Ø°Ø±Ø©",
         "type_en":  "Sugars",
         "type_fr":  "Sucres",
-        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª"
+        "type_ar":  "Ø³ÙƒØ±ÙŠØ§Øª",
+        "image":  "/ingredients-app/corn_syrup.webp"
     },
     {
         "key":  "Vegetable Oil",
@@ -340,7 +377,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²ÙŠØª Ù†Ø¨Ø§ØªÙŠ",
         "type_en":  "Fats",
         "type_fr":  "Graisses",
-        "type_ar":  "Ø¯Ù‡ÙˆÙ†"
+        "type_ar":  "Ø¯Ù‡ÙˆÙ†",
+        "image":  "/ingredients-app/vegetable_oil.webp"
     },
     {
         "key":  "Coconut Oil",
@@ -349,7 +387,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²ÙŠØª Ø¬ÙˆØ² Ø§Ù„Ù‡Ù†Ø¯",
         "type_en":  "Fats",
         "type_fr":  "Graisses",
-        "type_ar":  "Ø¯Ù‡ÙˆÙ†"
+        "type_ar":  "Ø¯Ù‡ÙˆÙ†",
+        "image":  "/ingredients-app/coconut_oil.webp"
     },
     {
         "key":  "Shortening",
@@ -358,7 +397,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø´ÙˆØ±ØªÙ†ÙŠÙ†Øº",
         "type_en":  "Fats",
         "type_fr":  "Graisses",
-        "type_ar":  "Ø¯Ù‡ÙˆÙ†"
+        "type_ar":  "Ø¯Ù‡ÙˆÙ†",
+        "image":  "/ingredients-app/shortening.webp"
     },
     {
         "key":  "Margarine",
@@ -367,7 +407,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø§Ø±Ø¬Ø±ÙŠÙ†",
         "type_en":  "Fats",
         "type_fr":  "Graisses",
-        "type_ar":  "Ø¯Ù‡ÙˆÙ†"
+        "type_ar":  "Ø¯Ù‡ÙˆÙ†",
+        "image":  "/ingredients-app/margarine.webp"
     },
     {
         "key":  "All-Purpose Flour",
@@ -376,7 +417,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø·Ø­ÙŠÙ† Ù…ØªØ¹Ø¯Ø¯ Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…Ø§Øª",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/all_purpose_flour.webp"
     },
     {
         "key":  "Whole Wheat Flour",
@@ -385,7 +427,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø·Ø­ÙŠÙ† Ø§Ù„Ù‚Ù…Ø­ Ø§Ù„ÙƒØ§Ù…Ù„",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/whole_wheat_flour.webp"
     },
     {
         "key":  "Cornmeal",
@@ -394,7 +437,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¯Ù‚ÙŠÙ‚ Ø§Ù„Ø°Ø±Ø©",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/cornmeal.webp"
     },
     {
         "key":  "Cornstarch",
@@ -403,7 +447,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù†Ø´Ø§ Ø§Ù„Ø°Ø±Ø©",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/cornstarch.webp"
     },
     {
         "key":  "Oats",
@@ -412,7 +457,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø´ÙˆÙØ§Ù†",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/oats.webp"
     },
     {
         "key":  "Rolled Oats",
@@ -421,7 +467,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø´ÙˆÙØ§Ù† Ù…Ø¯ÙˆØ±",
         "type_en":  "Grains",
         "type_fr":  "CÃ©rÃ©ales",
-        "type_ar":  "Ø­Ø¨ÙˆØ¨"
+        "type_ar":  "Ø­Ø¨ÙˆØ¨",
+        "image":  "/ingredients-app/rolled_oats.webp"
     },
     {
         "key":  "Baking Powder",
@@ -430,7 +477,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø³Ø­ÙˆÙ‚ Ø§Ù„Ø®Ø¨Ø²",
         "type_en":  "Leavening Agents",
         "type_fr":  "Agents levant",
-        "type_ar":  "Ø¹ÙˆØ§Ù…Ù„ ØªØ®Ù…ÙŠØ±"
+        "type_ar":  "Ø¹ÙˆØ§Ù…Ù„ ØªØ®Ù…ÙŠØ±",
+        "image":  "/ingredients-app/baking_powder.webp"
     },
     {
         "key":  "Baking Soda",
@@ -439,7 +487,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨ÙŠÙƒØ±Ø¨ÙˆÙ†Ø§Øª Ø§Ù„ØµÙˆØ¯Ø§",
         "type_en":  "Leavening Agents",
         "type_fr":  "Agents levant",
-        "type_ar":  "Ø¹ÙˆØ§Ù…Ù„ ØªØ®Ù…ÙŠØ±"
+        "type_ar":  "Ø¹ÙˆØ§Ù…Ù„ ØªØ®Ù…ÙŠØ±",
+        "image":  "/ingredients-app/baking_soda.webp"
     },
     {
         "key":  "Yeast",
@@ -448,7 +497,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø®Ù…ÙŠØ±Ø©",
         "type_en":  "Leavening Agents",
         "type_fr":  "Agents levant",
-        "type_ar":  "Ø¹ÙˆØ§Ù…Ù„ ØªØ®Ù…ÙŠØ±"
+        "type_ar":  "Ø¹ÙˆØ§Ù…Ù„ ØªØ®Ù…ÙŠØ±",
+        "image":  "/ingredients-app/yeast.webp"
     },
     {
         "key":  "Water",
@@ -457,7 +507,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø§Ø¡",
         "type_en":  "Liquids",
         "type_fr":  "Liquides",
-        "type_ar":  "Ø³ÙˆØ§Ø¦Ù„"
+        "type_ar":  "Ø³ÙˆØ§Ø¦Ù„",
+        "image":  "/ingredients-app/water.webp"
     },
     {
         "key":  "Buttermilk",
@@ -466,7 +517,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…ØµÙ„ Ø§Ù„Ù„Ø¨Ù†",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/buttermilk.webp"
     },
     {
         "key":  "Heavy Cream",
@@ -475,7 +527,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙƒØ±ÙŠÙ…Ø© Ø«Ù‚ÙŠÙ„Ø©",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/heavy_cream.webp"
     },
     {
         "key":  "Yogurt",
@@ -484,7 +537,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²Ø¨Ø§Ø¯ÙŠ",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/yogurt.webp"
     },
     {
         "key":  "Sour Cream",
@@ -493,7 +547,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙƒØ±ÙŠÙ…Ø© Ø­Ø§Ù…Ø¶Ø©",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/sour_cream.webp"
     },
     {
         "key":  "Cream Cheese",
@@ -502,7 +557,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬Ø¨Ù†Ø© ÙƒØ±ÙŠÙ…ÙŠØ©",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/cream_cheese.webp"
     },
     {
         "key":  "Half-and-Half",
@@ -511,7 +567,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù†ØµÙ ÙˆÙ†ØµÙ",
         "type_en":  "Dairy",
         "type_fr":  "Laitiers",
-        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†"
+        "type_ar":  "Ø£Ù„Ø¨Ø§Ù†",
+        "image":  "/ingredients-app/half_and_half.webp"
     },
     {
         "key":  "Egg Whites",
@@ -520,7 +577,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨ÙŠØ§Ø¶ Ø§Ù„Ø¨ÙŠØ¶",
         "type_en":  "Eggs",
         "type_fr":  "Å’ufs",
-        "type_ar":  "Ø¨ÙŠØ¶"
+        "type_ar":  "Ø¨ÙŠØ¶",
+        "image":  "/ingredients-app/egg_whites.webp"
     },
     {
         "key":  "Vanilla Extract",
@@ -529,7 +587,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø³ØªØ®Ù„Øµ Ø§Ù„ÙØ§Ù†ÙŠÙ„ÙŠØ§",
         "type_en":  "Extracts",
         "type_fr":  "Extraits",
-        "type_ar":  "Ù…Ø³ØªØ®Ù„ØµØ§Øª"
+        "type_ar":  "Ù…Ø³ØªØ®Ù„ØµØ§Øª",
+        "image":  "/ingredients-app/vanilla_extract.webp"
     },
     {
         "key":  "Almond Extract",
@@ -538,7 +597,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø³ØªØ®Ù„Øµ Ø§Ù„Ù„ÙˆØ²",
         "type_en":  "Extracts",
         "type_fr":  "Extraits",
-        "type_ar":  "Ù…Ø³ØªØ®Ù„ØµØ§Øª"
+        "type_ar":  "Ù…Ø³ØªØ®Ù„ØµØ§Øª",
+        "image":  "/ingredients-app/almond_extract.webp"
     },
     {
         "key":  "Cinnamon",
@@ -547,7 +607,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù‚Ø±ÙØ©",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/cinnamon.webp"
     },
     {
         "key":  "Nutmeg",
@@ -556,7 +617,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬ÙˆØ²Ø© Ø§Ù„Ø·ÙŠØ¨",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/nutmeg.webp"
     },
     {
         "key":  "Ginger",
@@ -565,7 +627,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²Ù†Ø¬Ø¨ÙŠÙ„",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/ginger.webp"
     },
     {
         "key":  "Cayenne Pepper",
@@ -574,7 +637,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙÙ„ÙÙ„ ÙƒØ§ÙŠÙŠÙ†",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/cayenne_pepper.webp"
     },
     {
         "key":  "Chili Powder",
@@ -583,7 +647,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø³Ø­ÙˆÙ‚ Ø§Ù„ÙÙ„ÙÙ„ Ø§Ù„Ø­Ø§Ø±",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/chili_powder.webp"
     },
     {
         "key":  "Apple Pie Spice",
@@ -592,7 +657,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª ÙØ·ÙŠØ±Ø© Ø§Ù„ØªÙØ§Ø­",
         "type_en":  "Spices",
         "type_fr":  "Ã‰pices",
-        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª"
+        "type_ar":  "Ø¨Ù‡Ø§Ø±Ø§Øª",
+        "image":  "/ingredients-app/apple_pie_spice.webp"
     },
     {
         "key":  "Vinegar",
@@ -601,7 +667,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø®Ù„",
         "type_en":  "Acids",
         "type_fr":  "Acides",
-        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶"
+        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶",
+        "image":  "/ingredients-app/vinegar.webp"
     },
     {
         "key":  "White Vinegar",
@@ -610,7 +677,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø®Ù„ Ø£Ø¨ÙŠØ¶",
         "type_en":  "Acids",
         "type_fr":  "Acides",
-        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶"
+        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶",
+        "image":  "/ingredients-app/white_vinegar.webp"
     },
     {
         "key":  "Apple Vinegar",
@@ -619,7 +687,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø®Ù„ Ø§Ù„ØªÙØ§Ø­",
         "type_en":  "Acids",
         "type_fr":  "Acides",
-        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶"
+        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶",
+        "image":  "/ingredients-app/apple_cider_vinegar.webp"
     },
     {
         "key":  "Lemon Juice",
@@ -628,7 +697,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¹ØµÙŠØ± Ù„ÙŠÙ…ÙˆÙ†",
         "type_en":  "Acids",
         "type_fr":  "Acides",
-        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶"
+        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶",
+        "image":  "/ingredients-app/lemon_juice.webp"
     },
     {
         "key":  "Lime Juice",
@@ -637,7 +707,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¹ØµÙŠØ± Ù„ÙŠÙ…",
         "type_en":  "Acids",
         "type_fr":  "Acides",
-        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶"
+        "type_ar":  "Ø£Ø­Ù…Ø§Ø¶",
+        "image":  "/ingredients-app/lime_juice.webp"
     },
     {
         "key":  "Peanut Butter",
@@ -646,7 +717,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²Ø¨Ø¯Ø© Ø§Ù„ÙÙˆÙ„ Ø§Ù„Ø³ÙˆØ¯Ø§Ù†ÙŠ",
         "type_en":  "Nuts \u0026 Seeds",
         "type_fr":  "Noix et graines",
-        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±"
+        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±",
+        "image":  "/ingredients-app/peanut_butter.webp"
     },
     {
         "key":  "Almonds",
@@ -655,7 +727,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù„ÙˆØ²",
         "type_en":  "Nuts \u0026 Seeds",
         "type_fr":  "Noix et graines",
-        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±"
+        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±",
+        "image":  "/ingredients-app/almonds.webp"
     },
     {
         "key":  "Walnuts",
@@ -664,7 +737,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬ÙˆØ²",
         "type_en":  "Nuts \u0026 Seeds",
         "type_fr":  "Noix et graines",
-        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±"
+        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±",
+        "image":  "/ingredients-app/walnuts.webp"
     },
     {
         "key":  "Pecans",
@@ -673,7 +747,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬ÙˆØ² Ø§Ù„Ø¨Ù‚Ø§Ù†",
         "type_en":  "Nuts \u0026 Seeds",
         "type_fr":  "Noix et graines",
-        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±"
+        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±",
+        "image":  "/ingredients-app/pecans.webp"
     },
     {
         "key":  "Pistachios",
@@ -682,7 +757,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙØ³ØªÙ‚",
         "type_en":  "Nuts \u0026 Seeds",
         "type_fr":  "Noix et graines",
-        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±"
+        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±",
+        "image":  "/ingredients-app/pistachios.webp"
     },
     {
         "key":  "Peanuts",
@@ -691,7 +767,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙÙˆÙ„ Ø³ÙˆØ¯Ø§Ù†ÙŠ",
         "type_en":  "Nuts \u0026 Seeds",
         "type_fr":  "Noix et graines",
-        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±"
+        "type_ar":  "Ù…ÙƒØ³Ø±Ø§Øª ÙˆØ¨Ø°ÙˆØ±",
+        "image":  "/ingredients-app/peanuts.webp"
     },
     {
         "key":  "Soy Sauce",
@@ -700,7 +777,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ØµÙ„ØµØ© Ø§Ù„ØµÙˆÙŠØ§",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/soy_sauce.webp"
     },
     {
         "key":  "Tomato Paste",
@@ -709,7 +787,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø¹Ø¬ÙˆÙ† Ø§Ù„Ø·Ù…Ø§Ø·Ù…",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/tomato_paste.webp"
     },
     {
         "key":  "Mustard",
@@ -718,7 +797,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø®Ø±Ø¯Ù„",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/mustard.webp"
     },
     {
         "key":  "Mayonnaise",
@@ -727,7 +807,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø§ÙŠÙˆÙ†ÙŠØ²",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/mayonnaise.webp"
     },
     {
         "key":  "Broth",
@@ -736,7 +817,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø±Ù‚",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/broth.webp"
     },
     {
         "key":  "Chicken Broth",
@@ -745,7 +827,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø±Ù‚ Ø§Ù„Ø¯Ø¬Ø§Ø¬",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/chicken_broth.webp"
     },
     {
         "key":  "Vegetable Broth",
@@ -754,7 +837,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø±Ù‚ Ø§Ù„Ø®Ø¶Ø§Ø±",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/vegetable_broth.webp"
     },
     {
         "key":  "Ketchup",
@@ -763,7 +847,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ÙƒØ§ØªØ´Ø¨",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/ketchup.webp"
     },
     {
         "key":  "Worcestershire Sauce",
@@ -772,7 +857,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ØµÙ„ØµØ© ÙˆØ±Ø³ÙŠØ³ØªØ±Ø´Ø§ÙŠØ±",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/worcestershire_sauce.webp"
     },
     {
         "key":  "Hot Sauce",
@@ -781,7 +867,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ØµÙ„ØµØ© Ø­Ø§Ø±Ø©",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/hot_sauce.webp"
     },
     {
         "key":  "Cocoa Powder",
@@ -790,7 +877,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø³Ø­ÙˆÙ‚ Ø§Ù„ÙƒØ§ÙƒØ§Ùˆ",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/cocoa_powder.webp"
     },
     {
         "key":  "Pudding Mix",
@@ -799,7 +887,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø®Ù„ÙŠØ· Ø§Ù„Ø¨ÙˆØ¯ÙŠÙ†Øº",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/pudding_mix.webp"
     },
     {
         "key":  "Gelatin",
@@ -808,7 +897,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬ÙŠÙ„Ø§ØªÙŠÙ†",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/gelatin.webp"
     },
     {
         "key":  "Marshmallows",
@@ -817,7 +907,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ù…Ø§Ø±Ø´Ù…Ù„Ùˆ",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/marshmallows.webp"
     },
     {
         "key":  "Chocolate Chips",
@@ -826,7 +917,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø±Ù‚Ø§Ø¦Ù‚ Ø§Ù„Ø´ÙˆÙƒÙˆÙ„Ø§ØªØ©",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/chocolate_chips.webp"
     },
     {
         "key":  "Coconut",
@@ -835,7 +927,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø¬ÙˆØ² Ø§Ù„Ù‡Ù†Ø¯",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/coconut.webp"
     },
     {
         "key":  "Raisins",
@@ -844,7 +937,8 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "Ø²Ø¨ÙŠØ¨",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/raisins.webp"
     },
     {
         "key":  "Cranberries",
@@ -853,6 +947,7 @@ export const INGREDIENTS_CATALOG: IngredientItem[] = [
         "name_ar":  "ØªÙˆØª Ø¨Ø±ÙŠ",
         "type_en":  "Pantry Staples",
         "type_fr":  "Articles de garde-manger",
-        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©"
+        "type_ar":  "Ù…ÙˆØ§Ø¯ ØºØ°Ø§Ø¦ÙŠØ© Ø£Ø³Ø§Ø³ÙŠØ©",
+        "image":  "/ingredients-app/cranberries.webp"
     }
 ];

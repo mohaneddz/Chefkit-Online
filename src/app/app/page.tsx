@@ -12,6 +12,7 @@ import {
   fetchSeasonalRecipes,
   fetchTrendingRecipes,
   generateAiRecipes,
+  getRecipeImage,
   searchRecipesByIngredients,
   toggleFavoriteRecipe,
 } from "@/lib/chefkit-api";
@@ -499,8 +500,16 @@ export default function ChefKitWebApp() {
                       <button
                         key={key}
                         onClick={() => toggleIngredient(key)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#fe4c5a]/10 to-[#ff914c]/10 border border-[#fe4c5a]/30 text-sm font-medium text-[#171717] hover:bg-[#fe4c5a]/20 transition"
+                        className="inline-flex items-center gap-2 pl-2 pr-3 py-1 rounded-full bg-gradient-to-r from-[#fe4c5a]/10 to-[#ff914c]/10 border border-[#fe4c5a]/30 text-sm font-medium text-[#171717] hover:bg-[#fe4c5a]/20 transition"
                       >
+                        {match?.image && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={match.image}
+                            alt={label}
+                            className="w-5 h-5 object-contain rounded-full"
+                          />
+                        )}
                         <span>{label}</span>
                         <span className="text-xs text-[#fe4c5a] font-bold">
                           ✕
@@ -653,14 +662,14 @@ export default function ChefKitWebApp() {
                     <button
                       key={item.key}
                       onClick={() => toggleIngredient(item.key)}
-                      className={`p-3 rounded-2xl border text-left transition flex flex-col justify-between gap-1 ${
+                      className={`p-3 rounded-2xl border text-left transition flex flex-col justify-between gap-2 hover:-translate-y-0.5 hover:shadow-md ${
                         selected
                           ? "bg-gradient-to-br from-[#fe4c5a]/10 to-[#ff914c]/10 border-[#fe4c5a] shadow-sm"
                           : "bg-white border-[#171717]/10 hover:border-[#fe4c5a]/50"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-semibold text-[#171717]/45 truncate">
+                        <span className="text-[11px] font-semibold text-[#171717]/45 truncate">
                           {lang === "ar"
                             ? item.type_ar
                             : lang === "fr"
@@ -671,9 +680,18 @@ export default function ChefKitWebApp() {
                           {selected ? "✓" : "+"}
                         </span>
                       </div>
-                      <span className="text-sm font-semibold text-[#171717] line-clamp-2">
-                        {getIngName(item)}
-                      </span>
+                      <div className="flex items-center gap-2.5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.image}
+                          alt={getIngName(item)}
+                          loading="lazy"
+                          className="w-10 h-10 object-contain shrink-0 drop-shadow-sm"
+                        />
+                        <span className="text-sm font-semibold text-[#171717] line-clamp-2 leading-tight">
+                          {getIngName(item)}
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
@@ -872,18 +890,13 @@ function RecipeCard({
       className="group cursor-pointer rounded-3xl bg-white border border-[#171717]/10 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       <div className="relative h-44 bg-gradient-to-br from-[#fe4c5a]/15 to-[#ff914c]/15 overflow-hidden">
-        {recipe.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={recipe.imageUrl}
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center text-5xl">
-            🍽️
-          </div>
-        )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={getRecipeImage(recipe)}
+          alt={title}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
         {recipe.matchScore !== undefined && recipe.matchScore > 0 && (
           <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[#fe4c5a] text-xs font-bold shadow">
             🎯 {recipe.matchScore}% match

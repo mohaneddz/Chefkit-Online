@@ -40,6 +40,73 @@ export interface Recipe {
 
 export type LangCode = "en" | "fr" | "ar";
 
+const DISH_FALLBACKS: Array<{ keywords: string[]; url: string }> = [
+  {
+    keywords: ["pizza", "flatbread"],
+    url: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["salmon", "fish", "shrimp", "seafood", "tuna"],
+    url: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["cookie", "biscotti", "brownie", "macaron"],
+    url: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["cake", "pie", "tart", "muffin", "cupcake", "cobbler", "pudding", "dessert", "sweet"],
+    url: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["chicken", "turkey", "poultry", "wings"],
+    url: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["beef", "steak", "burger", "meatball", "taco", "chili", "pork", "lamb"],
+    url: "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["pasta", "spaghetti", "lasagna", "noodle", "mac", "risotto"],
+    url: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["soup", "stew", "bean", "broth", "curry", "lentil"],
+    url: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["salad", "bowl", "veggie", "vegetable", "avocado", "spinach"],
+    url: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    keywords: ["bread", "toast", "sandwich", "pancake", "waffle", "egg", "omelet", "breakfast"],
+    url: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&auto=format&fit=crop&q=80",
+  },
+];
+
+const DEFAULT_DISH_IMAGES = [
+  "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800&auto=format&fit=crop&q=80",
+];
+
+export function getRecipeImage(recipe: Recipe): string {
+  if (recipe.imageUrl && recipe.imageUrl.trim().startsWith("http")) {
+    return recipe.imageUrl;
+  }
+  const haystack = `${recipe.name} ${recipe.tags.join(" ")}`.toLowerCase();
+  for (const entry of DISH_FALLBACKS) {
+    if (entry.keywords.some((kw) => haystack.includes(kw))) {
+      return entry.url;
+    }
+  }
+  let hash = 0;
+  for (let i = 0; i < recipe.name.length; i++) {
+    hash = (hash * 31 + recipe.name.charCodeAt(i)) >>> 0;
+  }
+  return DEFAULT_DISH_IMAGES[hash % DEFAULT_DISH_IMAGES.length];
+}
+
 const API_BASE = "/api/chefkit";
 
 function toStringArray(val: unknown): string[] {

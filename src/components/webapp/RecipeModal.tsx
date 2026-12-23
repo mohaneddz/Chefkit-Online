@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LangCode, Recipe } from "@/lib/chefkit-api";
+import { LangCode, Recipe, getRecipeImage } from "@/lib/chefkit-api";
 
 interface RecipeModalProps {
   recipe: Recipe | null;
@@ -55,18 +55,12 @@ export default function RecipeModal({
       >
         {/* Header image */}
         <div className="relative h-56 sm:h-64 bg-gradient-to-br from-[#fe4c5a]/20 to-[#ff914c]/20">
-          {recipe.imageUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={recipe.imageUrl}
-              alt={title}
-              className="w-full h-full object-cover"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-6xl">
-              🍳
-            </div>
-          )}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={getRecipeImage(recipe)}
+            alt={title}
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
           <div className="absolute top-4 right-4 flex items-center gap-2">
