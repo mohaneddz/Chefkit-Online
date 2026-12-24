@@ -4,6 +4,8 @@
   ChefKit Online — Web App &amp; Backend Monorepo
 </h1>
 
+**Documentation:** [docs.mohaned.space/chefkit](https://docs.mohaned.space/chefkit)
+
 ChefKit Online is the combined **web platform + Python backend** repository for the ChefKit ecosystem.
 It includes the marketing site, a **live browser-based ChefKit Web App (`/app`)** synced with the mobile app's authentication &amp; recipes, and the **`backend/`** Python/Flask API service.
 
