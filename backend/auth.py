@@ -27,13 +27,11 @@ def verify_token(token: str) -> Dict[str, Any]:
     url = f"{SUPABASE_URL}/auth/v1/user"
     try:
         response = requests.get(url, headers=headers, timeout=5)
-        print(f"[auth] GET {url} -> {response.status_code}")
         if response.status_code == 200:
             data = response.json()
             sub = data.get("id")
             if not sub:
                 raise ValueError("Supabase response missing user id")
-            print(f"[auth] Supabase user verified: id={sub}")
             return {"sub": sub, "user": data}
         elif response.status_code == 401:
             raise ValueError("Invalid or expired token")
@@ -60,23 +58,17 @@ def token_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         auth_header = request.headers.get("Authorization")
-        if auth_header:
-            preview = auth_header[:40] + ("..." if len(auth_header) > 40 else "")
-            print(f"[token_required] Authorization header: {preview}")
-        else:
-            print("[token_required] Missing Authorization header")
+        if not auth_header:
             return jsonify({"error": "Missing Authorization header"}), 401
 
         parts = auth_header.split()
         if len(parts) != 2 or parts[0].lower() != "bearer":
-            print(f"[token_required] Bad Authorization header format: {auth_header}")
             return jsonify({"error": "Invalid Authorization header format. Use 'Bearer <token>'"}), 401
 
         token = parts[1]
         try:
             token_claims = verify_token(token)
             # Pass claims and raw token to the route handler
-            print(f"[token_required] Token accepted for sub={token_claims.get('sub')}")
             return f(token_claims=token_claims, token=token, *args, **kwargs)
         except ValueError as e:
             print(f"[token_required] Verification error: {e}")

@@ -215,22 +215,12 @@ def login():
         password = payload.get("password")
         device_token = payload.get("device_token")  # Optional FCM token
         
-        print(f"========== LOGIN REQUEST ==========")
-        print(f"[login] Email: {email}")
-        print(f"[login] Device token received: {device_token[:30] if device_token else 'NONE'}...")
-        print(f"[login] Full payload keys: {list(payload.keys())}")
-        
         if not email or not password:
             return jsonify({"error": "email and password are required"}), 400
         result = auth_login(email, password, device_token)
-        
-        print(f"[login] Login successful for {email}")
-        print(f"========== END LOGIN ==========")
         return jsonify(result), 200
     except Exception as e:
-        print(f"[login] ERROR: {e}")
-        import traceback
-        traceback.print_exc()
+        print(f"[login] ERROR: {type(e).__name__}")
         status = 401
         msg = str(e)
         if isinstance(e, PermissionError) or ("unverified_email" in msg):
@@ -780,7 +770,6 @@ def upload_avatar(user_id, token_claims, token):
     """
     try:
         print(f"[avatar] Upload requested for user_id={user_id}")
-        print(f"[avatar] Token claims: {token_claims}")
         # Enforce user can only update their own avatar
         if token_claims["sub"] != user_id:
             print(f"[avatar] Token subject {token_claims.get('sub')} does not match path {user_id}")
@@ -809,7 +798,6 @@ def upload_avatar(user_id, token_claims, token):
 
         to_sign = "&".join(f"{k}={v}" for k, v in sorted(params_to_sign.items()))
         signature = hashlib.sha1((to_sign + api_secret).encode("utf-8")).hexdigest()
-        print(f"[avatar] Signature string: {to_sign}")
 
         data = {
             "file": f"data:image/jpeg;base64,{image_b64}",
@@ -835,7 +823,6 @@ def upload_avatar(user_id, token_claims, token):
         print(f"[avatar] Cloudinary upload succeeded. URL={secure_url}")
         set_postgrest_token(token)
         updated = update_user_service(user_id, {"user_avatar": secure_url})
-        print(f"[avatar] Supabase update result: {updated}")
         return jsonify({"avatar_url": secure_url, "user": _visible_user(updated, user_id)}), 200
     except Exception as e:
         print(f"[avatar] Unexpected error: {e}")
@@ -910,7 +897,6 @@ def upload_recipe_image(token_claims, token):
     """
     try:
         print("[recipe-image] Upload requested")
-        print(f"[recipe-image] Token claims: {token_claims}")
 
         payload = request.get_json() or {}
         image_b64 = payload.get("image_base64") or ""
@@ -935,7 +921,6 @@ def upload_recipe_image(token_claims, token):
 
         to_sign = "&".join(f"{k}={v}" for k, v in sorted(params_to_sign.items()))
         signature = hashlib.sha1((to_sign + api_secret).encode("utf-8")).hexdigest()
-        print(f"[recipe-image] Signature string: {to_sign}")
 
         data = {
             "file": f"data:image/jpeg;base64,{image_b64}",
