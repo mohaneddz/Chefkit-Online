@@ -60,6 +60,7 @@ import requests
 import re
 from cloudinary_utils import get_cloudinary_config
 from cooking import generate_cooking_instructions
+from companion import answer_question
 from typing import Any, Dict
 
 _SUPABASE_PASSWORD_RESET_REDIRECT = os.getenv("SUPABASE_PASSWORD_RESET_REDIRECT")
@@ -1264,6 +1265,11 @@ def cook_recipe():
         return jsonify({"recipes": recipe_instructions}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
+
+# Cooking assistant
+@app.route("/api/companion", methods=["POST"])
+def companion_route():
+    return answer_question()
 
 # Error Handlers
 
