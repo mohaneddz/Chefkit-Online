@@ -836,7 +836,7 @@ def get_recipes():
     """Fetch all recipes. RLS allows public read."""
     tag = request.args.get('tag')
     try:
-        recipes = get_all_recipes(tag=tag)
+        recipes = get_all_recipes(tag=tag, search=request.args.get("q"))
         response = jsonify(recipes)
         response.headers["Connection"] = "close"
         return response, 200

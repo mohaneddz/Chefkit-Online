@@ -3,6 +3,8 @@
 Contains functions that wrap Supabase client operations.
 Keeping database logic here makes `app.py` simple and easy to test.
 """
+import re
+from cooking import generate_cooking_instructions
 from typing import Any, Dict, List, Optional
 import os
 import json
@@ -386,8 +388,15 @@ _RECIPE_COLUMNS = (
     "recipe_ingredients, recipe_instructions, recipe_tags, recipe_is_trending, recipe_is_seasonal, title_ar, title_fr, tags_ar, tags_fr, steps_ar, steps_fr, basic_ingredients"
 )
 
-def get_all_recipes(tag: Optional[str] = None) -> List[Dict[str, Any]]:
+def get_all_recipes(tag: Optional[str] = None, search: Optional[str] = None) -> List[Dict[str, Any]]:
     query = db.table("recipe").select(_RECIPE_COLUMNS)
+    # These characters have a meaning in the filter syntax.
+    words = re.sub(r'[,()"\\*%:]', " ", search or "").strip()
+    if words:
+        query = query.or_(",".join(
+            f"{column}.ilike.*{words}*"
+            for column in ("recipe_name", "title_fr", "title_ar", "basic_ingredients")
+        ))
     if tag:
         query = query.contains("recipe_tags", [tag])
     # Limit to 100 to show more recipes
@@ -408,13 +417,8 @@ def get_seasonal_recipes() -> List[Dict[str, Any]]:
 
 
 def get_recipes_result(ingredients: List[str] = None) -> List[Dict[str, Any]]:
-    """
-    Get a fixed list of 10 recipes for the results page.
-    TODO: Implement actual logic for recipe results based on ingredients/preferences.
-    """
-    resp = db.table("recipe").select(_RECIPE_COLUMNS).limit(10).execute()
-    data = _extract_response_data(resp)
-    return data or []
+    """The recipes that best use the ingredients picked in the app."""
+    return generate_cooking_instructions(ingredients or [])
 
 
 def get_recipe(recipe_id: str) -> Dict[str, Any]:
@@ -423,7 +427,14 @@ def get_recipe(recipe_id: str) -> Dict[str, Any]:
     return data or {}
 
 
+def _index_ingredients(data: Dict[str, Any]) -> None:
+    """Keeps the text that ingredient matching and search look through."""
+    if "recipe_ingredients" in data:
+        data["basic_ingredients"] = ", ".join(data["recipe_ingredients"] or []).lower()
+
+
 def create_recipe(data: Dict[str, Any]) -> Dict[str, Any]:
+    _index_ingredients(data)
     resp = db.table("recipe").insert(data).execute()
     result = _extract_response_data(resp)
     
@@ -470,6 +481,7 @@ def create_recipe(data: Dict[str, Any]) -> Dict[str, Any]:
 
 def update_recipe(recipe_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
     # Execute update
+    _index_ingredients(data)
     resp = db.table("recipe").update(data).eq("recipe_id", recipe_id).execute()
     result = _extract_response_data(resp)
     
