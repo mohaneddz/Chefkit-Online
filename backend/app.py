@@ -44,7 +44,7 @@ from services import (
     generate_recipes,
     send_scheduled_recipe_notification,
 )
-from auth import token_required, optional_token
+from auth import token_required, optional_token, verify_token
 from supabase_client import db, set_postgrest_token
 from supabase_client import (
     supabase,
@@ -139,6 +139,28 @@ def _verify_current_password(email: str, password: str) -> bool:
     if resp.status_code in (400, 401):
         return False
     raise RuntimeError(f"Password verification unexpected error: {resp.status_code} {resp.text}")
+
+_PRIVATE_USER_FIELDS = {"user_email", "user_devices", "user_favourite_recipees"}
+_PROFILE_FIELDS = {"user_full_name", "user_bio", "user_story", "user_specialties", "user_avatar"}
+
+
+def _visible_user(user: Dict[str, Any], viewer_id: str | None = None) -> Dict[str, Any]:
+    """Drop what only the account owner may see. Device tokens are never returned."""
+    is_owner = viewer_id is not None and user.get("user_id") == viewer_id
+    hidden = {"user_devices"} if is_owner else _PRIVATE_USER_FIELDS
+    return {key: value for key, value in user.items() if key not in hidden}
+
+
+def _viewer_id() -> str | None:
+    """Who is asking, on public routes. A stale token reads as anonymous."""
+    parts = request.headers.get("Authorization", "").split()
+    if len(parts) != 2 or parts[0].lower() != "bearer":
+        return None
+    try:
+        return verify_token(parts[1])["sub"]
+    except ValueError:
+        return None
+
 
 app = Flask(__name__)
 CORS(app)
@@ -674,7 +696,8 @@ def get_users(token_claims, token):
             for user in users:
                 user["is_followed"] = False
         
-        return jsonify(users), 200
+        viewer_id = token_claims.get("sub") if token_claims else None
+        return jsonify([_visible_user(user, viewer_id) for user in users]), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -683,8 +706,9 @@ def get_users(token_claims, token):
 def get_user(user_id):
     """Fetch a single user by ID."""
     try:
-        user = service_get_user(user_id)
-        return jsonify(user), 200
+        viewer_id = _viewer_id()
+        user = service_get_user(user_id, create_missing=viewer_id == user_id)
+        return jsonify(_visible_user(user, viewer_id)), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 404
 
@@ -694,15 +718,16 @@ def get_user(user_id):
 def create_user(token_claims, token):
     """Create a new user. Requires valid JWT token (from Supabase Auth)."""
     try:
-        data = request.get_json()
+        data = request.get_json() or {}
         # Ensure user_id matches the token's sub (user cannot create profiles for others)
         if "user_id" in data and data["user_id"] != token_claims["sub"]:
             return jsonify({"error": "Cannot create profile for another user"}), 403
-        # Set user_id from token if not provided
-        data["user_id"] = token_claims["sub"]
+        profile = {key: value for key, value in data.items() if key in _PROFILE_FIELDS}
+        profile["user_id"] = token_claims["sub"]
+        profile["user_email"] = (token_claims.get("user") or {}).get("email")
         set_postgrest_token(token)
-        created = service_create_user(data)
-        return jsonify(created), 201
+        created = service_create_user(profile)
+        return jsonify([_visible_user(row, token_claims["sub"]) for row in created]), 201
     except Exception as e:
         return jsonify({"error": str(e)}), 400
 
@@ -715,10 +740,13 @@ def update_user(user_id, token_claims, token):
         # Enforce user can only update their own profile
         if token_claims["sub"] != user_id:
             return jsonify({"error": "Cannot update another user's profile"}), 403
-        data = request.get_json()
+        data = request.get_json() or {}
+        profile = {key: value for key, value in data.items() if key in _PROFILE_FIELDS}
+        if not profile:
+            return jsonify({"error": "No editable fields provided"}), 400
         set_postgrest_token(token)
-        updated = service_update_user(user_id, data)
-        return jsonify(updated), 200
+        updated = service_update_user(user_id, profile)
+        return jsonify(_visible_user(updated, user_id)), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 400
 
@@ -788,7 +816,7 @@ def upload_avatar(user_id, token_claims, token):
         set_postgrest_token(token)
         updated = update_user_service(user_id, {"user_avatar": secure_url})
         print(f"[avatar] Supabase update result: {updated}")
-        return jsonify({"avatar_url": secure_url, "user": updated}), 200
+        return jsonify({"avatar_url": secure_url, "user": _visible_user(updated, user_id)}), 200
     except Exception as e:
         print(f"[avatar] Unexpected error: {e}")
         return jsonify({"error": str(e)}), 500
@@ -1052,7 +1080,8 @@ def get_chefs_on_fire_route(token_claims, token):
             for chef in chefs:
                 chef["is_followed"] = False
         
-        return jsonify(chefs), 200
+        viewer_id = token_claims.get("sub") if token_claims else None
+        return jsonify([_visible_user(chef, viewer_id) for chef in chefs]), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -1076,7 +1105,8 @@ def get_chef_route(chef_id, token_claims, token):
         else:
             chef["is_followed"] = False
         
-        return jsonify(chef), 200
+        viewer_id = token_claims.get("sub") if token_claims else None
+        return jsonify(_visible_user(chef, viewer_id)), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 404
 

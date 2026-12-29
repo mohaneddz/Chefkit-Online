@@ -312,8 +312,8 @@ def get_all_users() -> List[Dict[str, Any]]:
     return data if isinstance(data, list) else [data]
 
 
-def get_user(user_id: str) -> Optional[Dict[str, Any]]:
-    """Get user by ID. If not found in public.users, create a minimal profile."""
+def get_user(user_id: str, create_missing: bool = True) -> Optional[Dict[str, Any]]:
+    """Get user by ID. If not found in public.users, optionally create a minimal profile."""
     try:
         resp = db.table("users").select("*").eq("user_id", user_id).single().execute()
         if resp.data:
@@ -322,6 +322,9 @@ def get_user(user_id: str) -> Optional[Dict[str, Any]]:
     except Exception:
         pass
     
+    if not create_missing:
+        raise RuntimeError("User not found")
+
     # Create minimal user profile with default values
     try:
         # Get email from auth.users if possible (requires service role key)
