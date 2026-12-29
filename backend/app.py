@@ -838,7 +838,6 @@ def get_recipes():
     try:
         recipes = get_all_recipes(tag=tag, search=request.args.get("q"))
         response = jsonify(recipes)
-        response.headers["Connection"] = "close"
         return response, 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -1136,7 +1135,6 @@ def get_trending_recipes_route():
     try:
         recipes = get_trending_recipes()
         response = jsonify(recipes)
-        response.headers["Connection"] = "close"
         return response, 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
@@ -1149,7 +1147,6 @@ def get_seasonal_recipes_route():
         from services import get_seasonal_recipes
         recipes = get_seasonal_recipes()
         response = jsonify(recipes)
-        response.headers["Connection"] = "close"
         return response, 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
