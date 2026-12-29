@@ -893,6 +893,7 @@ export default function ChefKitWebApp() {
       />
 
       <RecipeModal
+        key={activeRecipe?.id}
         recipe={activeRecipe}
         lang={lang}
         onClose={() => setActiveRecipe(null)}
