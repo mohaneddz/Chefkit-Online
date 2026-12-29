@@ -270,7 +270,7 @@ def refresh():
 @token_required
 def logout(token_claims, token=None):
     try:
-        auth_logout()
+        auth_logout(token)
         return jsonify({"message": "signed out"}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 400

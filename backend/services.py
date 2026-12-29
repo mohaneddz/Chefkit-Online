@@ -6,10 +6,14 @@ Keeping database logic here makes `app.py` simple and easy to test.
 from typing import Any, Dict, List, Optional
 import os
 import json
+import requests
 import firebase_admin
 from firebase_admin import credentials, messaging
 from supabase_client import db, supabase, supabase_admin
 from supabase_client import set_postgrest_token
+from supabase_client import SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+
+SUPABASE_KEY = SUPABASE_ANON_KEY or SUPABASE_SERVICE_ROLE_KEY
 
 # Firebase Admin initialization (tries: env JSON -> env path -> local file)
 try:
@@ -275,10 +279,18 @@ def auth_refresh(refresh_token: str) -> Dict[str, Any]:
         raise ValueError(f"Failed to refresh token: {str(e)}")
 
 
-def auth_logout() -> None:
-    """Sign out current session."""
-    supabase.auth.sign_out()
-    return None
+def auth_logout(access_token: str) -> None:
+    """End only the session this token belongs to.
+
+    The shared client is not used: it holds whichever session signed in last.
+    """
+    response = requests.post(
+        f"{SUPABASE_URL}/auth/v1/logout?scope=local",
+        headers={"apikey": SUPABASE_KEY, "Authorization": f"Bearer {access_token}"},
+        timeout=10,
+    )
+    if response.status_code not in (200, 204):
+        raise RuntimeError(f"logout_failed: {response.status_code}")
 
 def auth_verify_email_otp(email: str, token: str) -> Dict[str, Any]:
     """Verify email using OTP token after signup/login when using OTP provider."""
