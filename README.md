@@ -1,45 +1,41 @@
-![Chefkit Online cover](screenshots/cover.avif)
-
 <h1 style="font-family: Arial, sans-serif; font-size: 36px; color: #F2A84A; border-bottom: 3px solid #F2A84A; padding-bottom: 8px;">
   ChefKit Online — Web App &amp; Backend Monorepo
 </h1>
 
 **Documentation:** [docs.mohaned.space/chefkit](https://docs.mohaned.space/chefkit)
 
-ChefKit Online is the combined **web platform + Python backend** repository for the ChefKit ecosystem.
-It includes the marketing site, a **live browser-based ChefKit Web App (`/app`)** synced with the mobile app's authentication &amp; recipes, and the **`backend/`** Python/Flask API service.
+ChefKit Online is the **website + Python backend** repository of ChefKit. Tell it what is in your kitchen, see what you can cook, and follow each step without touching the screen. English, French and Arabic.
 
 - 🌐 **Website:** https://chefkit-online.vercel.app
-- ✨ **Try Live Web App:** https://chefkit-online.vercel.app/app
+- 👤 **Account page:** https://chefkit-online.vercel.app/app
 - ⚡ **Backend API:** https://chefkit-backend.vercel.app
 
 ---
 
 ## Screenshots
 
-| Home | Recipes |
+| Home | Kitchen |
 | :---: | :---: |
-| ![Home](screenshots/01_home.png) | ![Recipes](screenshots/02_recipes.png) |
+| ![Home](screenshots/home.png) | ![Kitchen](screenshots/kitchen.png) |
 
-| Pricing | Help Center |
+| Dishes | Dish |
 | :---: | :---: |
-| ![Pricing](screenshots/03_pricing.png) | ![Help](screenshots/04_help.png) |
+| ![Dishes](screenshots/dishes.png) | ![Dish](screenshots/dish.png) |
 
-| Support | Contact |
+| Cooking | Account |
 | :---: | :---: |
-| ![Support](screenshots/05_support.png) | ![Contact](screenshots/06_contact.png) |
+| ![Cooking](screenshots/cook.png) | ![Account](screenshots/account.png) |
 
 ---
 
 ## What's Inside
 
-### Frontend (Root — Next.js)
-- **Landing &amp; Info Pages:** Home, Recipes, Pricing, Help, Support, Contact, Waitlist.
-- **Live Web App (`/app`):**
-  - **Mobile Account Auth:** Sign in / sign up with the exact same ChefKit mobile account (proxied via `/api/chefkit/[...path]`).
-  - **Pantry &amp; Ingredients Manager:** 94 trilingual (**EN / FR / AR**) ingredients with search, category filters, custom ingredients, and local persistence.
-  - **AI Chef &amp; Recipe Matching:** Generate recipes by pantry + max time (`POST /api/cook`) or match existing recipes (`POST /api/recipes/result`).
-  - **Discover &amp; Synced Favorites:** Live trending &amp; seasonal feeds, interactive recipe detail modal, and synced favorites.
+### Frontend (root, Next.js)
+- **Kitchen and dishes:** choose ingredients by tapping, typing or speaking; 42 dishes update live, with swaps for what is missing.
+- **Cooking mode:** one step at a time, read aloud, with voice commands, timers and optional hand-wave control.
+- **Cooking companion:** answers from the recipes. With a `GROQ_API_KEY` it also answers open questions through Groq.
+- **Make it yours:** text size, high contrast, less movement, simple layout.
+- **Account page (`/app`):** sign in with a ChefKit mobile account, pantry, recipe generation and synced favourites, proxied to the backend through `/api/chefkit`.
 
 ### Backend (`backend/` — Python / Flask)
 - Merged into this repository with full git commit history preserved from `chef-backend`.
@@ -63,20 +59,16 @@ It includes the marketing site, a **live browser-based ChefKit Web App (`/app`)*
 ## Repository Structure
 
 ```text
-chef-kit-online/
-├── src/                    # Next.js frontend & live /app web app
-│   ├── app/                # App Router pages & /api/chefkit proxy
-│   ├── components/         # Landing page + webapp modals/UI
-│   ├── data/               # Trilingual ingredients catalog (EN/FR/AR)
-│   └── lib/                # ChefKit API client
-├── public/                 # Static assets & ingredient artwork
-├── screenshots/            # Website screenshots & cover image
-└── backend/                # Python/Flask backend service
-    ├── main.py             # Flask app entrypoint
-    ├── utils.py            # Helper utilities
-    ├── requirements.txt    # Python dependencies
-    ├── recipes_cleaned.csv # Cleaned recipe dataset
-    └── docs/               # Backend docs & EDA reports
+├── src/
+│   ├── app/(site)/         # Website pages
+│   ├── app/(webApp)/app/   # Account page, styled with Tailwind
+│   ├── app/api/            # Companion (Groq) and backend proxy
+│   ├── components/         # Screens and controls
+│   ├── data/               # Ingredients and recipes in EN/FR/AR
+│   └── lib/                # Matching, voice, saved data, interface text
+├── public/                 # Dish and ingredient pictures
+├── screenshots/
+└── backend/                # Python/Flask service
 ```
 
 ---
@@ -86,11 +78,13 @@ chef-kit-online/
 ### Frontend (Next.js)
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Open `http://localhost:3000` (or `http://localhost:3000/app` for the live web app).
+Open `http://localhost:3000`. Voice needs Microsoft Edge or Google Chrome.
+
+Optional settings go in `.env.local`: `GROQ_API_KEY` (see `.env.example`) and `CHEFKIT_BACKEND_URL` to use another backend. Add them in the hosting settings for a deployed site.
 
 ### Backend (Python / Flask)
 
