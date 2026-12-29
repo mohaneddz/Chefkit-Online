@@ -21,7 +21,6 @@ from services import (
     delete_recipe,
     get_all_ingredients,
     get_ingredient,
-    create_ingredient,
     get_notifications_for_user,
     create_notification,
     mark_notification_read,
@@ -1028,24 +1027,13 @@ def get_ingredients():
 
 
 @app.route("/api/ingredients/<ingredient_id>", methods=["GET"])
-def get_ingredient(ingredient_id):
+def get_ingredient_route(ingredient_id):
     """Fetch a single ingredient by ID."""
     try:
         item = get_ingredient(ingredient_id)
         return jsonify(item), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 404
-
-
-@app.route("/api/ingredients", methods=["POST"])
-def create_ingredient():
-    """Create a new ingredient."""
-    try:
-        data = request.get_json()
-        created = create_ingredient(data)
-        return jsonify(created), 201
-    except Exception as e:
-        return jsonify({"error": str(e)}), 400
 
 
 # Notifications
@@ -1066,18 +1054,21 @@ def get_notifications(user_id, token_claims, token):
 
 @app.route("/api/notifications", methods=["POST"])
 @token_required
-def create_notification(token_claims, token):
-    """Create a new notification. Requires valid JWT token."""
+def create_notification_route(token_claims, token):
+    """Create a notification for yourself. Others come from follows, likes and new recipes."""
     try:
-        data = request.get_json()
+        payload = request.get_json() or {}
+        user_id = token_claims["sub"]
+        if payload.get("user_id", user_id) != user_id:
+            return jsonify({"error": "Cannot notify another user"}), 403
+        fields = ("notification_title", "notification_type", "notification_message", "notification_data")
+        data = {key: payload[key] for key in fields if key in payload}
+        data["user_id"] = user_id
         set_postgrest_token(token)
         created = create_notification(data)
         return jsonify(created), 201
     except Exception as e:
         return jsonify({"error": str(e)}), 400
-
-
-
 
 
 # Chefs & Trending
@@ -1243,7 +1234,7 @@ def get_notifications_route(token_claims, token=None):
 @token_required
 def mark_notification_read_route(token_claims, notification_id, token=None):
     try:
-        result = mark_notification_read(notification_id)
+        result = mark_notification_read(notification_id, token_claims["sub"])
         return jsonify(result), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500

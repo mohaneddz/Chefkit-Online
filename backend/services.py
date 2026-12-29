@@ -636,10 +636,10 @@ def create_notification(data: Dict[str, Any]) -> Dict[str, Any]:
         raise e
 
 
-def mark_notification_read(notification_id: str) -> Dict[str, Any]:
-    """Mark a notification as read."""
+def mark_notification_read(notification_id: str, user_id: str) -> Dict[str, Any]:
+    """Mark one of the user's notifications as read."""
     client = supabase_admin if supabase_admin else supabase
-    resp = client.table("notifications").update({"notification_is_read": True}).eq("notification_id", notification_id).execute()
+    resp = client.table("notifications").update({"notification_is_read": True}).eq("notification_id", notification_id).eq("user_id", user_id).execute()
     data = _extract_response_data(resp)
     
     if isinstance(data, list) and data:
