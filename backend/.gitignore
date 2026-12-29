@@ -1,6 +1,10 @@
-data
 env.py
 .env
+.env.*
+!.env.example
+data
 google-services.json
 serviceAccountKey.json
+__pycache__/
+.venv/
 .vercel

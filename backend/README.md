@@ -9,21 +9,24 @@ It is a Python backend focused on API, data processing, and service integrations
 
 ## Stack
 
-- Python
-- FastAPI-style service workflows (project scripts + service entrypoint)
-- Structured docs and data assets under `docs/` and `data/`
+- Python 3.12, Flask
+- Supabase (Postgres and Auth), Cloudinary (image uploads), Firebase Cloud Messaging (push)
+- Deployed to Vercel as the `chefkit-backend` project, with `backend/` as its Root Directory
 
 ---
 
 ## Repository Structure
 
 ```text
-main.py                # Main backend entrypoint
-utils.py               # Utility helpers
-requirements.txt       # Python dependencies
-data/                  # Dataset and runtime data
-files
-scripts
+app.py                 # Flask app and routes (the Vercel entrypoint)
+services.py            # Database, auth and push notification logic
+auth.py                # Access token checks
+cooking.py             # Recipe matching for /api/cook
+supabase_client.py     # Supabase clients
+schema.sql             # Tables, run once in the Supabase SQL editor
+vercel.json            # Daily notification cron
+pushEnv.ps1            # Sends local variables to Vercel
+docs/, recipes_cleaned.csv, plan.md   # Project write-up, not deployed
 ```
 
 ---
@@ -34,19 +37,21 @@ scripts
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python main.py
+python app.py
 ```
 
 ---
 
 ## Environment
 
-- Configure local environment variables in `.env` when needed.
-- Keep sensitive keys (`serviceAccountKey.json`, etc.) out of public exposure.
+Copy `.env.example` to `.env` and fill it in. Only the three `SUPABASE_` keys are required to start.
+Push notifications need `FIREBASE_CREDENTIALS_JSON` (or a local `serviceAccountKey.json`), image uploads need the `CLOUDINARY_` keys, and the daily notification needs `CRON_SECRET`.
+
+For production, run `vercel login`, then `.\pushEnv.ps1 -EnvFile <path> -ServiceAccountKey <path>`.
 
 ---
 
 ## Notes
 
-- This backend pairs with `Chefkit-Online` for web-facing UX.
+- This backend serves both the ChefKit mobile app and `Chefkit-Online`.
 - Review `plan.md` and `docs/` for architecture and feature context.

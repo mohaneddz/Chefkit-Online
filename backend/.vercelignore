@@ -1,0 +1,10 @@
+.env
+.env.*
+serviceAccountKey.json
+__pycache__/
+docs/
+recipes_cleaned.csv
+plan.md
+utils.py
+pushEnv.ps1
+schema.sql
