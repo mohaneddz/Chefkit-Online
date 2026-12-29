@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.98);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+}
+
+body {
+  background: #fefdf9;
+  color: #171717;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #c9283a;
+  color: #fff;
+}
+
+.chefkit-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(254 76 90 / 0.35) transparent;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #fe4c5a, #ff914c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.4);
+  box-shadow: 0 8px 32px rgb(31 38 135 / 0.1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
