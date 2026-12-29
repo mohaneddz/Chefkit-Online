@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { INGREDIENTS_CATALOG, IngredientItem } from "@/data/ingredients";
+import { INGREDIENTS_CATALOG, IngredientItem } from "@/data/webApp/ingredients";
 import {
   AuthSession,
   LangCode,
@@ -355,7 +355,7 @@ export default function ChefKitWebApp() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2.5">
-              <Image src="/icon.png" alt="ChefKit" width={34} height={34} />
+              <Image src="/logo.webp" alt="ChefKit" width={34} height={34} />
               <span className="text-lg font-bold">
                 Chef<span className="gradient-text">Kit</span>
               </span>
