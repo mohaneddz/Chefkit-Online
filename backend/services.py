@@ -388,7 +388,12 @@ _RECIPE_COLUMNS = (
     "recipe_ingredients, recipe_instructions, recipe_tags, recipe_is_trending, recipe_is_seasonal, title_ar, title_fr, tags_ar, tags_fr, steps_ar, steps_fr, basic_ingredients"
 )
 
-def get_all_recipes(tag: Optional[str] = None, search: Optional[str] = None) -> List[Dict[str, Any]]:
+def get_all_recipes(
+    tag: Optional[str] = None,
+    search: Optional[str] = None,
+    limit: int = 100,
+    offset: int = 0,
+) -> List[Dict[str, Any]]:
     query = db.table("recipe").select(_RECIPE_COLUMNS)
     # These characters have a meaning in the filter syntax.
     words = re.sub(r'[,()"\\*%:]', " ", search or "").strip()
@@ -399,8 +404,8 @@ def get_all_recipes(tag: Optional[str] = None, search: Optional[str] = None) -> 
         ))
     if tag:
         query = query.contains("recipe_tags", [tag])
-    # Limit to 100 to show more recipes
-    resp = query.limit(100).execute()
+    # Pages only line up when the order is fixed.
+    resp = query.order("recipe_id").range(offset, offset + limit - 1).execute()
     data = _extract_response_data(resp)
     return data or []
 

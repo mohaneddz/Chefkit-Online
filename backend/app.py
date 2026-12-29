@@ -835,8 +835,12 @@ def upload_avatar(user_id, token_claims, token):
 def get_recipes():
     """Fetch all recipes. RLS allows public read."""
     tag = request.args.get('tag')
+    limit = min(max(request.args.get("limit", 100, type=int), 1), 100)
+    offset = max(request.args.get("offset", 0, type=int), 0)
     try:
-        recipes = get_all_recipes(tag=tag, search=request.args.get("q"))
+        recipes = get_all_recipes(
+            tag=tag, search=request.args.get("q"), limit=limit, offset=offset
+        )
         response = jsonify(recipes)
         return response, 200
     except Exception as e:
