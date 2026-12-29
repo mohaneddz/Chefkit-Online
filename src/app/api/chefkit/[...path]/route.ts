@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 const BACKEND_BASE_URL =
   process.env.CHEFKIT_BACKEND_URL ||
-  "https://chefkit-backend-ss6c.onrender.com";
+  "https://chefkit-backend.vercel.app";
 
 async function proxyRequest(
   req: NextRequest,
