@@ -360,9 +360,12 @@ def verify_email_change(token_claims, token):
             return jsonify({"error": "Please enter a valid email address."}), 400
 
         user_id = token_claims.get("sub")
-        pending = _pending_email_changes.get(user_id)
-        if not pending:
-            return jsonify({"error": "No pending email change request. Please request a new code."}), 400
+        # On serverless the request may have been handled by another instance, so a
+        # missing entry falls back to Supabase's own OTP check plus the owner check below.
+        pending = _pending_email_changes.get(user_id) or {
+            "new_email": new_email,
+            "expires_at": time.time() + _OTP_TTL_SECONDS,
+        }
 
         if time.time() > pending.get("expires_at", 0):
             _pending_email_changes.pop(user_id, None)
@@ -395,6 +398,8 @@ def verify_email_change(token_claims, token):
                 raise RuntimeError(f"Verification failed: {error_msg}")
             
             resp_data = verify_resp.json()
+            if (resp_data.get("user") or {}).get("id") != user_id:
+                raise RuntimeError("Code belongs to another account")
         except Exception as exc:
             pending["attempts"] = attempts + 1
             if pending["attempts"] >= _MAX_OTP_ATTEMPTS:
@@ -540,9 +545,11 @@ def verify_password_change(token_claims, token):
             return jsonify({"error": "Password must be at least 8 characters long."}), 400
 
         user_id = token_claims.get("sub")
-        entry = _pending_password_changes.get(user_id)
-        if not entry:
-            return jsonify({"error": "No pending password change. Please request a new code."}), 400
+        entry = _pending_password_changes.get(user_id) or {
+            "email": ((token_claims.get("user") or {}).get("email") or "").strip().lower(),
+            "expires_at": time.time() + _OTP_TTL_SECONDS,
+            "new_password_hash": hashlib.sha256(new_password.encode("utf-8")).hexdigest(),
+        }
 
         if time.time() > entry.get("expires_at", 0):
             _pending_password_changes.pop(user_id, None)
@@ -581,6 +588,8 @@ def verify_password_change(token_claims, token):
             
             if not verify_token:
                 raise RuntimeError("No access token in verify response")
+            if (verify_data.get("user") or {}).get("id") != user_id:
+                raise RuntimeError("Code belongs to another account")
         except Exception as exc:
             entry["attempts"] = attempts + 1
             if entry["attempts"] >= _MAX_OTP_ATTEMPTS:
