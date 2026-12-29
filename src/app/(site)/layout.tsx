@@ -8,8 +8,10 @@ const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], adjustFon
 const tajawal = Tajawal({ variable: "--font-tajawal", subsets: ["arabic"], weight: ["400", "500", "700", "800"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://chefkit-online.vercel.app"),
   title: { default: "ChefKit: cook with what you have", template: "%s | ChefKit" },
   description: "Tell ChefKit what is in your kitchen, see what you can cook, and follow each step without touching the screen.",
+  openGraph: { siteName: "ChefKit", type: "website", images: "/dishes/couscous.avif" },
 };
 export const viewport: Viewport = { themeColor: "#fefdf9" };
 
