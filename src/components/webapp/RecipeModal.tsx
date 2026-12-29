@@ -20,18 +20,11 @@ export default function RecipeModal({
   const [completedSteps, setCompletedSteps] = useState<Record<number, boolean>>(
     {}
   );
-  const [timerSeconds, setTimerSeconds] = useState<number>(0);
+  const [timerSeconds, setTimerSeconds] = useState<number>(() => (recipe?.cookTime || recipe?.prepTime || 15) * 60);
   const [timerRunning, setTimerRunning] = useState(false);
 
-  // Reset modal state & lock body scroll when recipe changes
   useEffect(() => {
     if (!recipe) return;
-    setChecked({});
-    setCompletedSteps({});
-    const defaultMins = recipe.cookTime || recipe.prepTime || 15;
-    setTimerSeconds(defaultMins * 60);
-    setTimerRunning(false);
-
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 

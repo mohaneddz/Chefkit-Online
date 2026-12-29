@@ -1,4 +1,4 @@
-import { LOCAL_RECIPES } from "@/data/recipes";
+import { LOCAL_RECIPES } from "@/data/webApp/recipes";
 
 export interface ChefKitUser {
   id: string;
