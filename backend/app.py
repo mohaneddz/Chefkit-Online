@@ -836,7 +836,7 @@ def get_recipes():
     """Fetch all recipes. RLS allows public read."""
     tag = request.args.get('tag')
     try:
-        recipes = get_all_recipes(tag=tag)
+        recipes = get_all_recipes(tag=tag, search=request.args.get("q"))
         response = jsonify(recipes)
         response.headers["Connection"] = "close"
         return response, 200
@@ -862,6 +862,16 @@ def generate_recipes_route():
         return jsonify(result), 200
     except Exception as e:
         print(f"Error in generate_recipes_route: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/recipes/result", methods=["POST"])
+def get_recipe_results_route():
+    """The recipes that best use the ingredients picked in the app. Public endpoint."""
+    ingredients = (request.get_json(silent=True) or {}).get("ingredients") or []
+    try:
+        return jsonify(get_recipes_result([str(name) for name in ingredients])), 200
+    except Exception as e:
         return jsonify({"error": str(e)}), 500
 
 
