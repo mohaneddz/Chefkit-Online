@@ -55,7 +55,9 @@ def _score(recipe: Dict[str, Any], wanted: List[str], minutes: float) -> float:
     used = [name.lower().strip() for name in recipe.get("recipe_ingredients") or []]
     present = sum(1 for name in used if any(have in name or name in have for have in wanted))
     total = (recipe.get("recipe_prep_time") or 0) + (recipe.get("recipe_cook_time") or 0)
-    return present * 5 - (len(used) - present) * 3 - max(total - minutes, 0) * 2
+    # A recipe using more of what was picked comes before a shorter one using less.
+    covered = sum(1 for have in wanted if have not in _STAPLES and any(have in name for name in used))
+    return covered * 100 + present * 5 - (len(used) - present) * 3 - max(total - minutes, 0) * 2
 
 
 def generate_cooking_instructions(ingredients: List[str], time: Optional[str] = None) -> List[Dict[str, Any]]:

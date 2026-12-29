@@ -865,6 +865,16 @@ def generate_recipes_route():
         return jsonify({"error": str(e)}), 500
 
 
+@app.route("/api/recipes/result", methods=["POST"])
+def get_recipe_results_route():
+    """The recipes that best use the ingredients picked in the app. Public endpoint."""
+    ingredients = (request.get_json(silent=True) or {}).get("ingredients") or []
+    try:
+        return jsonify(get_recipes_result([str(name) for name in ingredients])), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
 @app.route("/api/recipes/<recipe_id>", methods=["GET"])
 def get_recipe_route(recipe_id):
     """Fetch a single recipe by ID."""
