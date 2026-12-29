@@ -144,6 +144,27 @@ _PRIVATE_USER_FIELDS = {"user_email", "user_devices", "user_favourite_recipees"}
 _PROFILE_FIELDS = {"user_full_name", "user_bio", "user_story", "user_specialties", "user_avatar"}
 
 
+_RECIPE_FIELDS = {
+    "recipe_name", "recipe_description", "recipe_image_url", "recipe_servings_count",
+    "recipe_prep_time", "recipe_cook_time", "recipe_calories", "recipe_ingredients",
+    "recipe_instructions", "recipe_tags", "recipe_external_sources", "basic_ingredients",
+    "title_ar", "title_fr", "tags_ar", "tags_fr", "steps_ar", "steps_fr",
+}
+
+
+def _recipe_access_error(recipe_id: str, user_id: str):
+    """The database client bypasses row level security, so ownership is checked here."""
+    try:
+        recipe = get_recipe(recipe_id)
+    except Exception:
+        recipe = None
+    if not recipe:
+        return jsonify({"error": "Recipe not found"}), 404
+    if recipe.get("recipe_owner") != user_id:
+        return jsonify({"error": "Only the recipe owner can do this"}), 403
+    return None
+
+
 def _visible_user(user: Dict[str, Any], viewer_id: str | None = None) -> Dict[str, Any]:
     """Drop what only the account owner may see. Device tokens are never returned."""
     is_owner = viewer_id is not None and user.get("user_id") == viewer_id
@@ -950,8 +971,8 @@ def upload_recipe_image(token_claims, token):
 def create_recipe_route(token_claims, token):
     """Create a new recipe. Requires valid JWT token."""
     try:
-        data = request.get_json()
-        # Set recipe_owner to the authenticated user
+        payload = request.get_json() or {}
+        data = {key: value for key, value in payload.items() if key in _RECIPE_FIELDS}
         data["recipe_owner"] = token_claims["sub"]
         set_postgrest_token(token)
         created = create_recipe(data)
@@ -965,17 +986,15 @@ def create_recipe_route(token_claims, token):
 def update_recipe_route(recipe_id, token_claims, token):
     """Update a recipe. Requires valid JWT token (must be the recipe owner)."""
     try:
-        data = request.get_json()
-        print(f"[update-recipe] Recipe ID: {recipe_id}")
-        print(f"[update-recipe] Request data: {data}")
-        print(f"[update-recipe] recipe_image_url in request: {data.get('recipe_image_url')}")
-        
+        denied = _recipe_access_error(recipe_id, token_claims["sub"])
+        if denied:
+            return denied
+        payload = request.get_json() or {}
+        data = {key: value for key, value in payload.items() if key in _RECIPE_FIELDS}
+        if not data:
+            return jsonify({"error": "No editable fields provided"}), 400
         set_postgrest_token(token)
         updated = update_recipe(recipe_id, data)
-        
-        print(f"[update-recipe] Updated recipe: {updated}")
-        print(f"[update-recipe] recipe_image_url in response: {updated.get('recipe_image_url')}")
-        
         return jsonify(updated), 200
     except Exception as e:
         print(f"[update-recipe] Error: {e}")
@@ -987,6 +1006,9 @@ def update_recipe_route(recipe_id, token_claims, token):
 def delete_recipe_route(recipe_id, token_claims, token):
     """Delete a recipe. Requires valid JWT token (must be the recipe owner)."""
     try:
+        denied = _recipe_access_error(recipe_id, token_claims["sub"])
+        if denied:
+            return denied
         set_postgrest_token(token)
         delete_recipe(recipe_id)
         return jsonify({"message": "Recipe deleted"}), 200
