@@ -22,6 +22,7 @@ app.py                 # Flask app and routes (the Vercel entrypoint)
 services.py            # Database, auth and push notification logic
 auth.py                # Access token checks
 cooking.py             # Recipe matching for /api/cook
+companion.py           # Cooking assistant for /api/companion
 supabase_client.py     # Supabase clients
 schema.sql             # Tables, run once in the Supabase SQL editor
 vercel.json            # Daily notification cron
@@ -46,6 +47,7 @@ python app.py
 
 Copy `.env.example` to `.env` and fill it in. Only the three `SUPABASE_` keys are required to start.
 Push notifications need `FIREBASE_CREDENTIALS_JSON` (or a local `serviceAccountKey.json`), image uploads need the `CLOUDINARY_` keys, and the daily notification needs `CRON_SECRET`.
+`GROQ_API_KEY` turns on the cooking assistant at `POST /api/companion`.
 
 For production, run `vercel login`, then `.\pushEnv.ps1 -EnvFile <path> -ServiceAccountKey <path>`.
 
