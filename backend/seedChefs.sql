@@ -47,6 +47,22 @@ begin
         order by recipe_id limit c.recipes);
     end if;
   end loop;
+  -- The Algerian dishes, whose photos ship with the app, go by name.
+  update public.recipe set recipe_owner = (case
+      when recipe_name in ('Makrout', 'Baghrir', 'Msemen', 'Sfenj', 'Tamina', 'Mesfouf', 'Kesra', 'Matlouh', 'Mhalbi')
+        then '0c4ef000-0000-4000-8000-000000000003'
+      when recipe_name in ('Zviti', 'Chakhchoukha', 'Berkoukes') then '0c4ef000-0000-4000-8000-000000000021'
+      when recipe_name = 'Sardines Chermoula' then '0c4ef000-0000-4000-8000-000000000011'
+      else '0c4ef000-0000-4000-8000-000000000002'
+    end)::uuid
+  where recipe_owner is null and recipe_tags @> array['Algerian'];
+  if not exists (select from public.recipe where recipe_owner = '0c4ef000-0000-4000-8000-000000000011' and not recipe_tags @> array['Algerian']) then
+    update public.recipe set recipe_owner = '0c4ef000-0000-4000-8000-000000000011'
+    where recipe_id in (
+      select recipe_id from public.recipe
+      where recipe_owner is null and recipe_name ~* '(shrimp|salmon|tuna|grilled fish)' and recipe_image_url <> ''
+      order by recipe_id limit 7);
+  end if;
   update public.users u
   set user_recipes_count = (select count(*) from public.recipe where recipe_owner = u.user_id)
   where u.user_id::text like '0c4ef000-%';
