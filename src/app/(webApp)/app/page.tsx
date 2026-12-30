@@ -610,7 +610,7 @@ export default function ChefKitWebApp() {
                   </h2>
                   {aiLoading ? (
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fe4c5a]/10 text-[#fe4c5a] text-xs font-semibold animate-pulse">
-                      ⚡ Scanning 100 recipes · {pantry.length} pantry items…
+                      ⚡ Searching 40,000 recipes · {pantry.length} pantry items…
                     </span>
                   ) : (
                     queryStats && (
